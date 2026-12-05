@@ -2,14 +2,19 @@
 // pour éviter d'hydrater du contenu purement présentationnel.
 import Link from "next/link";
 
-export const SectionHeading = ({ subtitle, title, align = "center" }: any) => (
+export const SectionHeading = ({ subtitle, title, align = "center", as: Heading = "h2" }: {
+  subtitle: React.ReactNode;
+  title: React.ReactNode;
+  align?: "center" | "left";
+  as?: "h1" | "h2";
+}) => (
   <div className={`mb-16 ${align === "center" ? "text-center" : "text-left"}`}>
     <span className="text-[#C9A227] font-bold tracking-[0.2em] uppercase text-xs md:text-sm mb-4 block">
       {subtitle}
     </span>
-    <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+    <Heading className="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
       {title}
-    </h2>
+    </Heading>
   </div>
 );
 

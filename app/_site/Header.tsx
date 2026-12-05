@@ -11,6 +11,7 @@ import logo from "../../public/logo.png";
 export default function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const programmeHref = pathname === "/" ? "#programme" : pathname === "/vision" ? "/#programme" : PATHS.home;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -28,7 +29,7 @@ export default function Header() {
           {navLinks.map((link) => (
             <Link
               key={link.href}
-              href={pathname === "/" && link.href === PATHS.home ? "#programme" : link.href}
+              href={link.href === PATHS.home ? programmeHref : link.href}
               className={`link-underline text-xs font-bold uppercase tracking-widest transition-colors ${
                 isActive(link.href) ? "text-[#C9A227]" : "text-zinc-400 hover:text-white"
               }`}
@@ -63,7 +64,7 @@ export default function Header() {
           {navLinks.map((link) => (
             <Link
               key={link.href}
-              href={pathname === "/" && link.href === PATHS.home ? "#programme" : link.href}
+              href={link.href === PATHS.home ? programmeHref : link.href}
               onClick={() => setIsMobileMenuOpen(false)}
               className="text-left text-lg font-bold text-white uppercase tracking-wider hover:text-[#C9A227]"
             >

@@ -1,5 +1,5 @@
 import { COHORT } from "./offer";
-import HomeOnlyCopy from "./HomeOnlyCopy";
+import PageCopy from "./PageCopy";
 
 // Bandeau marquee global (haut de page).
 export default function Banner() {
@@ -16,9 +16,9 @@ export default function Banner() {
       `}</style>
       <div className="animate-marquee whitespace-nowrap flex items-center">
         <span className="w-2 h-2 rounded-full bg-white animate-pulse mr-3"></span>
-        <HomeOnlyCopy home={<>Prochain Bootcamp · {COHORT.seats} places par cohorte — accompagnement en petit comité.</>}>
+        <PageCopy updated={<>Prochain Bootcamp · {COHORT.seats} places par cohorte — accompagnement en petit comité.</>}>
           Bootcamp du {COHORT.dateFr} · {COHORT.seats} places seulement — accompagnement en petit comité.
-        </HomeOnlyCopy>
+        </PageCopy>
       </div>
     </aside>
   );

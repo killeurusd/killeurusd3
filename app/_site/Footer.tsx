@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { footerNav, footerLegal } from "./nav";
+import { footerNav, footerLegal, PATHS } from "./nav";
 import logo from "../../public/logo.png";
-import HomeOnlyCopy from "./HomeOnlyCopy";
+import PageCopy from "./PageCopy";
 
 export default function Footer() {
   return (
@@ -15,9 +15,9 @@ export default function Footer() {
               <span className="text-2xl md:text-3xl font-black text-white uppercase tracking-tighter">KILLEUR<span className="text-[#7A0F0F]">USD</span></span>
             </div>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-sm mb-6">
-              <HomeOnlyCopy home="L'écosystème d'apprentissage dédié au Price Action pur, à l'analyse technique, à la gestion du risque asymétrique et à la rigueur d'exécution.">
+              <PageCopy updated="L'écosystème d'apprentissage dédié au Price Action pur, à l'analyse technique, à la gestion du risque asymétrique et à la rigueur d'exécution.">
                 L&apos;écosystème d&apos;apprentissage dédié au Price Action pur, à la gestion de risque asymétrique et à la rigueur d&apos;exécution.
-              </HomeOnlyCopy>
+              </PageCopy>
             </p>
           </div>
 
@@ -26,12 +26,21 @@ export default function Footer() {
             <ul className="space-y-3">
               {footerNav.map((l) => (
                 <li key={l.href}>
+                  {l.href === PATHS.home ? (
+                    <PageCopy
+                      paths={["/vision"]}
+                      updated={<Link href="/#programme" className="transition-colors text-sm text-zinc-400 hover:text-white">{l.name}</Link>}
+                    >
+                      <Link href={l.href} className="transition-colors text-sm text-zinc-400 hover:text-white">{l.name}</Link>
+                    </PageCopy>
+                  ) : (
                   <Link
                     href={l.href}
                     className={`transition-colors text-sm ${l.accent ? "text-[#C9A227] hover:text-white font-medium mt-2 block" : "text-zinc-400 hover:text-white"}`}
                   >
-                    {l.accent ? <HomeOnlyCopy home="Accès anciens élèves">{l.name}</HomeOnlyCopy> : l.name}
+                    {l.accent ? <PageCopy updated="Accès anciens élèves">{l.name}</PageCopy> : l.name}
                   </Link>
+                  )}
                 </li>
               ))}
             </ul>

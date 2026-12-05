@@ -230,3 +230,10 @@ Quand la vente en ligne sera retenue, définir le parcours d’achat et de livra
 - Version B intégrée d’après le texte fourni. La grille conserve les quatre articles, leurs URL, leurs dates et leurs vignettes. Ajout de l’introduction, des quatre piliers pédagogiques et des deux liens de fin de page.
 - Texte, hiérarchie des titres, métadonnées, sitemap et liens vérifiés en local. Rendu contrôlé sur ordinateur, tablette et mobile. Les deux versions sont dans le [registre](REGISTRE_VERSIONS_KILLEURUSD.md).
 - Ajouter les futures ressources après création et validation de chaque destination. Revoir les durées de lecture après réécriture des articles et confirmer les disponibilités de la cohorte avant publication.
+
+### 2026-12-06 — Contact FR
+
+- Version B avec nouvelle présentation, formulaire existant, réassurance, trois ressources et métadonnées SEO. L’écran de confirmation attend un retour d’enregistrement de l’API. Les coordonnées et les valeurs techniques existantes sont conservées.
+- Le délai de 24 heures ouvrées et les quatre nouvelles valeurs de qualification sont en attente de confirmation. Vérifier la réception email, le compte Telegram, le stockage CRM et les automatisations sur un environnement autorisé avant publication. Contrôler aussi les traitements déclarés, les champs obligatoires et le consentement au regard de la procédure de contact réelle.
+- Contrôles locaux effectués sur ordinateur, tablette et mobile. Validation des champs, consentement, indicatif au clavier, conservation des saisies après échec et confirmation après succès vérifiés avec réponses simulées.
+- Les deux versions sont dans le [registre](REGISTRE_VERSIONS_KILLEURUSD.md).

@@ -6,10 +6,11 @@ import { getArticles } from "../../_site/articles-source";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Blog & Analyses | KILLEURUSD",
+  title: "Blog Trading : Apprendre, Analyser et Progresser | KILLEURUSD",
   description:
-    "Articles, analyses techniques et psychologie de marché. Découvrez la méthode KILLEURUSD en détail.",
+    "Apprends le trading avec les articles KILLEURUSD : Price Action, analyse technique, gestion du risque, plan de trading et psychologie du trader.",
   alternates: { canonical: "/blog" },
+  robots: { index: true, follow: true },
 };
 
 export default async function Page() {

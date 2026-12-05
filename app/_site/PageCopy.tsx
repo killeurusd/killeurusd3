@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 export default function PageCopy({
   updated,
   children,
-  paths = ["/", "/vision"],
+  paths = ["/", "/vision", "/blog"],
 }: {
   updated: ReactNode;
   children: ReactNode;

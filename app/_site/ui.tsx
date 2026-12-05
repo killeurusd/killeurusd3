@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
-export const Button = ({ children, variant = "primary", className = "", onClick, type = "button" }: any) => {
+export const Button = ({ children, variant = "primary", className = "", onClick, type = "button", disabled }: any) => {
   const baseStyle = "inline-flex items-center justify-center font-bold uppercase tracking-wider transition-all duration-300 rounded-sm";
   const variants: any = {
     primary: "bg-[#7A0F0F] hover:bg-[#5A0A0A] text-white px-8 py-4 text-sm md:text-base shadow-[0_4px_14px_0_rgba(122,15,15,0.39)] hover:shadow-[0_6px_20px_rgba(122,15,15,0.23)] hover:-translate-y-0.5",
@@ -14,7 +14,7 @@ export const Button = ({ children, variant = "primary", className = "", onClick,
   };
 
   return (
-    <button type={type} onClick={onClick} className={`${baseStyle} ${variants[variant]} ${className}`}>
+    <button type={type} onClick={onClick} disabled={disabled} className={`${baseStyle} ${variants[variant]} ${className}`}>
       {children}
     </button>
   );

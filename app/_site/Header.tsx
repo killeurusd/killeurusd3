@@ -11,7 +11,7 @@ import logo from "../../public/logo.png";
 export default function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const programmeHref = pathname === "/" ? "#programme" : ["/vision", "/blog"].includes(pathname) ? "/#programme" : PATHS.home;
+  const programmeHref = pathname === "/" ? "#programme" : ["/vision", "/blog", "/contact"].includes(pathname) ? "/#programme" : PATHS.home;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);

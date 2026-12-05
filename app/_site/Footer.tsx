@@ -28,7 +28,7 @@ export default function Footer() {
                 <li key={l.href}>
                   {l.href === PATHS.home ? (
                     <PageCopy
-                      paths={["/vision", "/blog"]}
+                      paths={["/vision", "/blog", "/contact"]}
                       updated={<Link href="/#programme" className="transition-colors text-sm text-zinc-400 hover:text-white">{l.name}</Link>}
                     >
                       <Link href={l.href} className="transition-colors text-sm text-zinc-400 hover:text-white">{l.name}</Link>

@@ -8,6 +8,8 @@ La [roadmap de publication](ROADMAP_PUBLICATION_KILLEURUSD.md) de cette branche 
 | Accueil FR | **B — Accueil FR — Texte SEO intégré** | [Code de la page](https://github.com/killeurusd/killeurusd3/blob/0756b223ba411127bbb381027988ba41b3a755bc/app/_site/pages/Home.tsx) · [Texte SEO fourni](docs/seo/B-accueil-fr-texte-seo-fourni.md) | [Ouvrir B](http://127.0.0.1:41735/) |
 | Vision & Fondateur FR | **A — Vision & Fondateur FR — Version d’origine** | [Code de la page](https://github.com/killeurusd/killeurusd3/blob/0756b223ba411127bbb381027988ba41b3a755bc/app/_site/pages/Vision.tsx) | [Ouvrir A](http://127.0.0.1:41736/vision) |
 | Vision & Fondateur FR | **B — Vision & Fondateur FR — Texte SEO intégré** | [Code de la page](https://github.com/killeurusd/killeurusd3/blob/98bae9741fac79f11f3ee6d9359fc51a3c8d6a00/app/_site/pages/Vision.tsx) · [Texte SEO fourni](docs/seo/B-vision-fr-texte-seo-fourni.md) | [Ouvrir B](http://127.0.0.1:41735/vision) |
+| Blog & Analyses FR | **A — Blog & Analyses FR — Version d’origine** | [Code de la page](https://github.com/killeurusd/killeurusd3/blob/ebf64f336b58b05233da234b50e5996ecbdcceb2/app/_site/pages/Blog.tsx) | [Ouvrir A](http://127.0.0.1:41736/blog) |
+| Blog & Analyses FR | **B — Blog & Analyses FR — Texte SEO intégré** | [Code de la page](https://github.com/killeurusd/killeurusd3/blob/5c2e0d00007d0a21640dc718928b17268fef51a4/app/_site/pages/Blog.tsx) · [Texte SEO fourni](docs/seo/B-blog-fr-texte-seo-fourni.md) | [Ouvrir B](http://127.0.0.1:41735/blog) |
 
 ## Documents SEO
 

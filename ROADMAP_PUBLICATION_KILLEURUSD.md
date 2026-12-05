@@ -218,3 +218,9 @@ Quand la vente en ligne sera retenue, définir le parcours d’achat et de livra
 - Ce fichier est la roadmap de référence de KilleurUSD. La copie historique dans le dossier du site principal est un état antérieur.
 - Les deux versions sont repérées par le [registre des versions](REGISTRE_VERSIONS_KILLEURUSD.md). Les textes et les priorités SEO sont rangés dans [docs/seo](docs/seo/).
 - La branche de sauvegarde est réservée à la revue. Le déploiement automatique Vercel est désactivé pour cette branche.
+
+### 2026-12-05 — Vision & Fondateur FR
+
+- Version B intégrée d’après le texte fourni. La page conserve sa carte fondateur, sa citation et sa mise en page. Elle présente Rayane, ajoute la section sur l’apprentissage et renvoie vers trois articles et le programme. Lors des prochaines intégrations, utiliser Rayane comme nom public et conserver la dénomination juridique dans les pages qui la nécessitent.
+- Contrôles locaux effectués sur ordinateur, tablette et mobile. Texte, titres, métadonnées, sitemap et liens vérifiés. Les deux versions sont dans le [registre](REGISTRE_VERSIONS_KILLEURUSD.md).
+- Avant publication, valider la photo du fondateur, le parcours et la durée d’expérience, la transmission depuis 2019, la référence littéraire, la citation et les disponibilités de la cohorte.

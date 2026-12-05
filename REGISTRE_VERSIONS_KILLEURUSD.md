@@ -5,7 +5,9 @@ La [roadmap de publication](ROADMAP_PUBLICATION_KILLEURUSD.md) de cette branche 
 | Page | Version | Sources sauvegardées | Aperçu local |
 |---|---|---|---|
 | Accueil FR | **A — Accueil FR — Version d’origine** | [Instantané Git de la version A](https://github.com/killeurusd/killeurusd3/tree/b5b1f3130711f08a30cbb084052fbb1c118a7f07) | [Ouvrir A](http://127.0.0.1:41736/) |
-| Accueil FR | **B — Accueil FR — Texte SEO intégré** | [Code de la page](app/_site/pages/Home.tsx) · [Texte SEO fourni](docs/seo/B-accueil-fr-texte-seo-fourni.md) | [Ouvrir B](http://127.0.0.1:41735/) |
+| Accueil FR | **B — Accueil FR — Texte SEO intégré** | [Code de la page](https://github.com/killeurusd/killeurusd3/blob/0756b223ba411127bbb381027988ba41b3a755bc/app/_site/pages/Home.tsx) · [Texte SEO fourni](docs/seo/B-accueil-fr-texte-seo-fourni.md) | [Ouvrir B](http://127.0.0.1:41735/) |
+| Vision & Fondateur FR | **A — Vision & Fondateur FR — Version d’origine** | [Code de la page](https://github.com/killeurusd/killeurusd3/blob/0756b223ba411127bbb381027988ba41b3a755bc/app/_site/pages/Vision.tsx) | [Ouvrir A](http://127.0.0.1:41736/vision) |
+| Vision & Fondateur FR | **B — Vision & Fondateur FR — Texte SEO intégré** | [Code de la page](https://github.com/killeurusd/killeurusd3/blob/98bae9741fac79f11f3ee6d9359fc51a3c8d6a00/app/_site/pages/Vision.tsx) · [Texte SEO fourni](docs/seo/B-vision-fr-texte-seo-fourni.md) | [Ouvrir B](http://127.0.0.1:41735/vision) |
 
 ## Documents SEO
 

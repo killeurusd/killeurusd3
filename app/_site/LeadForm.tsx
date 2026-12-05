@@ -1,27 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { getAttribution } from "./tracking";
 import PhoneField from "./PhoneField";
 
 // Îlot client : capture e-mail (lead magnet) → /api/submit → Google Sheets.
 export default function LeadForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  async function handleSubmit(e: any) {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
-    setSent(true);
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+    setStatus("sending");
     try {
-      await fetch("/api/submit", {
+      const response = await fetch("/api/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formType: "lead", page: "/", lang: "fr", ...getAttribution(), ...data }),
+        body: JSON.stringify({
+          ...getAttribution(),
+          ...data,
+          formType: "lead",
+          page: "/",
+          lang: "fr",
+          source: "home-checklist",
+          consent: data.consent === "on" ? "on" : "",
+          marketingConsent: data.marketingConsent === "on" ? "yes" : "no",
+        }),
       });
-    } catch {}
+      const result = await response.json();
+      setStatus(response.ok && result.emailSent === true ? "sent" : "error");
+    } catch {
+      setStatus("error");
+    }
   }
 
-  if (sent) {
+  if (status === "sent") {
     return (
       <div className="max-w-2xl mx-auto bg-[#0B0B0D]/40 border border-white/20 p-6 rounded-sm text-center">
         <p className="text-white font-bold">Merci 👍 Vérifie ta boîte mail.</p>
@@ -53,18 +67,29 @@ export default function LeadForm() {
             required
           />
         </div>
-        <PhoneField lang="fr" variant="light" className="w-full" />
+        <div role="group" aria-labelledby="checklist-phone-label">
+          <p id="checklist-phone-label" className="mb-2 text-left text-sm text-white">Ton numéro de téléphone *</p>
+          <PhoneField lang="fr" variant="light" className="w-full" />
+        </div>
         <label className="flex items-start gap-2.5 text-left text-xs text-white/70">
           <input name="consent" type="checkbox" required className="mt-0.5 accent-white" />
-          <span>J&apos;accepte d&apos;être contacté(e) par KILLEURUSD et de recevoir la checklist. Mes données ne sont jamais revendues.</span>
+          <span>Je souhaite recevoir la checklist gratuite.</span>
         </label>
-        <button type="submit" className="px-8 py-4 bg-white text-[#7A0F0F] font-bold uppercase tracking-wider hover:bg-zinc-200 transition-colors rounded-sm w-full">
-          Télécharger la checklist
+        <label className="flex items-start gap-2.5 text-left text-xs text-white/70">
+          <input name="marketingConsent" type="checkbox" className="mt-0.5 accent-white" />
+          <span>J&apos;accepte également d&apos;être recontacté(e) par KILLEURUSD au sujet de ses ressources et de son programme.</span>
+        </label>
+        {status === "error" && (
+          <p role="alert" className="text-sm text-white">L&apos;envoi de la checklist n&apos;a pas pu être confirmé. Réessaie dans quelques instants.</p>
+        )}
+        <button type="submit" disabled={status === "sending"} className="px-8 py-4 bg-white text-[#7A0F0F] font-bold uppercase tracking-wider hover:bg-zinc-200 transition-colors rounded-sm w-full">
+          {status === "sending" ? "Envoi en cours…" : "Télécharger la checklist"}
         </button>
       </form>
       <p className="text-white/50 text-xs mt-4">
-        * Champs obligatoires · Conformément au RGPD, désinscription possible à tout moment.{" "}
-        <a href="/confidentialite" className="underline hover:text-white">Politique de confidentialité</a>.
+        * Champs obligatoires. Consulte notre{" "}
+        <a href="/confidentialite" className="underline hover:text-white">Politique de confidentialité</a>{" "}
+        pour connaître les modalités de traitement de tes données.
       </p>
       <p className="text-white/70 text-xs mt-1">Accès immédiat. Désinscription en un clic.</p>
     </>

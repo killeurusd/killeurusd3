@@ -1,0 +1,21 @@
+# Registre des versions KilleurUSD
+
+La [roadmap de publication](ROADMAP_PUBLICATION_KILLEURUSD.md) de cette branche est la référence pour la suite du chantier.
+
+| Page | Version | Sources sauvegardées | Aperçu local |
+|---|---|---|---|
+| Accueil FR | **A — Accueil FR — Version d’origine** | [Instantané Git de la version A](https://github.com/killeurusd/killeurusd3/tree/b5b1f3130711f08a30cbb084052fbb1c118a7f07) | [Ouvrir A](http://127.0.0.1:41736/) |
+| Accueil FR | **B — Accueil FR — Texte SEO intégré** | [Code de la page](app/_site/pages/Home.tsx) · [Texte SEO fourni](docs/seo/B-accueil-fr-texte-seo-fourni.md) | [Ouvrir B](http://127.0.0.1:41735/) |
+
+## Documents SEO
+
+- [Textes de travail par page](docs/seo/copywriting/)
+- [Liste des mots-clés](docs/seo/MOTS-CLES-SEO-KILLEURUSD.md)
+- [Recherche francophonie](docs/seo/RECHERCHE_MOTS_CLES_FRANCOPHONIE.md)
+- [Priorités hors marque](docs/seo/PRIORITES_SEO_HORS_MARQUE_2026-11-22.md)
+
+## Suivi des versions
+
+- A désigne la version existante et B la première proposition. Une page entièrement nouvelle commence à B.
+- Pour chaque révision, poursuivre avec C, D, etc. et inscrire le lien vers le commit correspondant.
+- Garder chaque version jusqu’à la revue finale. Les liens localhost s’utilisent lorsque les serveurs d’aperçu sont lancés.

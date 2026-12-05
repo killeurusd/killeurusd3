@@ -122,6 +122,17 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "bad_type" }, { status: 400 });
   }
 
+  const isHomeChecklist = formType === "lead" && body.page === "/" && body.lang === "fr" && body.source === "home-checklist";
+  if (isHomeChecklist) {
+    if (body.consent !== "on" || typeof body.email !== "string" || !body.email.trim()) {
+      return NextResponse.json({ ok: false, error: "checklist_request_invalid" }, { status: 400 });
+    }
+    if (!emailConfigured() || (body.marketingConsent === "yes" && !isConfigured())) {
+      return NextResponse.json({ ok: false, error: "checklist_unavailable" }, { status: 503 });
+    }
+    body.marketingConsent = body.marketingConsent === "yes" ? "yes" : "no";
+  }
+
   // 1) Stockage Google Sheets (si configuré).
   let stored = false;
   if (isConfigured()) {
@@ -144,14 +155,20 @@ export async function POST(req: Request) {
     }
   }
 
+  if (isHomeChecklist && body.marketingConsent === "yes" && !stored) {
+    return NextResponse.json({ ok: false, error: "consent_storage_unavailable" }, { status: 503 });
+  }
+
+  let emailSent = false;
   // 2) Email automatique de bienvenue — leads uniquement (indépendant du stockage).
   if (formType === "lead" && typeof body.email === "string" && body.email && emailConfigured()) {
     try {
       await sendLeadEmail(body.email, typeof body.prenom === "string" ? body.prenom : "", body.lang === "en" ? "en" : "fr");
+      emailSent = true;
     } catch (err) {
       console.error("[submit] email error:", err);
     }
   }
 
-  return NextResponse.json({ ok: true, stored });
+  return NextResponse.json(isHomeChecklist ? { ok: emailSent, stored, emailSent } : { ok: true, stored }, { status: isHomeChecklist && !emailSent ? 503 : 200 });
 }

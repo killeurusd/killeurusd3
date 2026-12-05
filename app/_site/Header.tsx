@@ -28,7 +28,7 @@ export default function Header() {
           {navLinks.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={pathname === "/" && link.href === PATHS.home ? "#programme" : link.href}
               className={`link-underline text-xs font-bold uppercase tracking-widest transition-colors ${
                 isActive(link.href) ? "text-[#C9A227]" : "text-zinc-400 hover:text-white"
               }`}
@@ -63,7 +63,7 @@ export default function Header() {
           {navLinks.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={pathname === "/" && link.href === PATHS.home ? "#programme" : link.href}
               onClick={() => setIsMobileMenuOpen(false)}
               className="text-left text-lg font-bold text-white uppercase tracking-wider hover:text-[#C9A227]"
             >

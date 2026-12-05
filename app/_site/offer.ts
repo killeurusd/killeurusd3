@@ -3,6 +3,6 @@
 // Ne jamais afficher un compteur ou une rareté non réelle.
 export const COHORT = {
   seats: 5,
-  dateFr: "1ᵉʳ août",
-  dateEn: "August 1st",
+  dateFr: "1er décembre",
+  dateEn: "December 1st",
 };

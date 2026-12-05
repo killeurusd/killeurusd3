@@ -1,5 +1,13 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/maintenance.html" }
-  ]
+    {
+      "source": "/(.*)",
+      "destination": "/maintenance.html"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "codex/killeurusd-sauvegarde-accueil-seo": false
+    }
+  }
 }

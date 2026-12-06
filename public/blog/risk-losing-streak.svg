@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" font-family="system-ui, sans-serif">
+  <rect width="680" height="380" fill="#0B0B0D"/>
+  <text x="18" y="52" text-anchor="start" font-size="16" fill="#E4E4E7">Capital restant (€)</text>
+  <path d="M100 290.00 H610" fill="none" stroke="#3F3F46" />
+  <text x="88" y="297.0" text-anchor="end" font-size="20" fill="#E4E4E7">0</text>
+  <path d="M100 232.53 H610" fill="none" stroke="#3F3F46" />
+  <text x="88" y="239.5287356321839" text-anchor="end" font-size="20" fill="#E4E4E7">2 500</text>
+  <path d="M100 175.06 H610" fill="none" stroke="#3F3F46" />
+  <text x="88" y="182.05747126436782" text-anchor="end" font-size="20" fill="#E4E4E7">5 000</text>
+  <path d="M100 117.59 H610" fill="none" stroke="#3F3F46" />
+  <text x="88" y="124.58620689655172" text-anchor="end" font-size="20" fill="#E4E4E7">7 500</text>
+  <path d="M100 60.11 H610" fill="none" stroke="#3F3F46" />
+  <text x="88" y="67.11494252873564" text-anchor="end" font-size="20" fill="#E4E4E7">10 000</text>
+  <text x="100" y="318" text-anchor="middle" font-size="20" fill="#E4E4E7">0</text>
+  <text x="202" y="318" text-anchor="middle" font-size="20" fill="#E4E4E7">2</text>
+  <text x="304" y="318" text-anchor="middle" font-size="20" fill="#E4E4E7">4</text>
+  <text x="406" y="318" text-anchor="middle" font-size="20" fill="#E4E4E7">6</text>
+  <text x="508" y="318" text-anchor="middle" font-size="20" fill="#E4E4E7">8</text>
+  <text x="610" y="318" text-anchor="middle" font-size="20" fill="#E4E4E7">10</text>
+  <text x="355" y="354" text-anchor="middle" font-size="24" fill="#E4E4E7">Nombre de pertes consécutives</text>
+  <path d="M100 60.11 L151 62.41 L202 64.69 L253 66.94 L304 69.17 L355 71.38 L406 73.57 L457 75.73 L508 77.87 L559 80.00 L610 82.10" fill="none" stroke="#C9A227" stroke-width="4" />
+  <path d="M150 30 h42" fill="none" stroke="#C9A227" stroke-width="4" />
+  <text x="200" y="37" text-anchor="start" font-size="21" fill="#E4E4E7">Risque de 1 %</text>
+  <path d="M100 60.11 L151 83.10 L202 103.79 L253 122.41 L304 139.17 L355 154.26 L406 167.83 L457 180.05 L508 191.04 L559 200.94 L610 209.84" fill="none" stroke="#E26B62" stroke-width="4" stroke-dasharray="9 6"/>
+  <path d="M425 30 h42" fill="none" stroke="#E26B62" stroke-width="4" stroke-dasharray="9 6"/>
+  <text x="475" y="37" text-anchor="start" font-size="21" fill="#E4E4E7">Risque de 10 %</text>
+</svg>

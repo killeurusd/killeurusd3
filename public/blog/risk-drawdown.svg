@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="450" viewBox="0 0 680 450" font-family="system-ui, sans-serif">
+  <rect width="680" height="450" fill="#0B0B0D"/>
+  <text x="26" y="35" text-anchor="start" font-size="24" fill="#E4E4E7">Perte</text>
+  <text x="250" y="35" text-anchor="start" font-size="24" fill="#E4E4E7">Gain nécessaire pour récupérer</text>
+  <text x="83" y="75" text-anchor="end" font-size="23" fill="#E4E4E7">−5 %</text>
+  <rect x="108" y="52" width="2.281" height="28" fill="#C9A227"/>
+  <text x="120.28070175438596" y="75" text-anchor="start" font-size="23" fill="#E4E4E7">+5,26 %</text>
+  <text x="83" y="121" text-anchor="end" font-size="23" fill="#E4E4E7">−10 %</text>
+  <rect x="108" y="98" width="4.815" height="28" fill="#C9A227"/>
+  <text x="122.81481481481481" y="121" text-anchor="start" font-size="23" fill="#E4E4E7">+11,11 %</text>
+  <text x="83" y="167" text-anchor="end" font-size="23" fill="#E4E4E7">−20 %</text>
+  <rect x="108" y="144" width="10.833" height="28" fill="#C9A227"/>
+  <text x="128.83333333333334" y="167" text-anchor="start" font-size="23" fill="#E4E4E7">+25 %</text>
+  <text x="83" y="213" text-anchor="end" font-size="23" fill="#E4E4E7">−30 %</text>
+  <rect x="108" y="190" width="18.571" height="28" fill="#C9A227"/>
+  <text x="136.57142857142856" y="213" text-anchor="start" font-size="23" fill="#E4E4E7">+42,86 %</text>
+  <text x="83" y="259" text-anchor="end" font-size="23" fill="#E4E4E7">−40 %</text>
+  <rect x="108" y="236" width="28.889" height="28" fill="#C9A227"/>
+  <text x="146.88888888888889" y="259" text-anchor="start" font-size="23" fill="#E4E4E7">+66,67 %</text>
+  <text x="83" y="305" text-anchor="end" font-size="23" fill="#E4E4E7">−50 %</text>
+  <rect x="108" y="282" width="43.333" height="28" fill="#C9A227"/>
+  <text x="161.33333333333334" y="305" text-anchor="start" font-size="23" fill="#E4E4E7">+100 %</text>
+  <text x="83" y="351" text-anchor="end" font-size="23" fill="#E4E4E7">−75 %</text>
+  <rect x="108" y="328" width="130.000" height="28" fill="#C9A227"/>
+  <text x="248.0" y="351" text-anchor="start" font-size="23" fill="#E4E4E7">+300 %</text>
+  <text x="83" y="397" text-anchor="end" font-size="23" fill="#E4E4E7">−90 %</text>
+  <rect x="108" y="374" width="390.000" height="28" fill="#C9A227"/>
+  <text x="508.0" y="397" text-anchor="start" font-size="23" fill="#E4E4E7">+900 %</text>
+</svg>

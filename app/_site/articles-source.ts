@@ -1,6 +1,7 @@
 import { articles as frFallback, type Article, type Block } from "./articles";
 import { articlesEn as enFallback } from "./articles-en";
 import { priceActionArticle } from "./price-action-article";
+import { riskManagementArticle } from "./risk-management-article";
 
 // Source des articles : Google Sheets (via le web app Apps Script) si branché,
 // sinon repli sur les articles intégrés (le site fonctionne sans config).
@@ -10,6 +11,9 @@ const ENDPOINT = process.env.SHEETS_WEBHOOK_URL;
 export const ARTICLES_REVALIDATE = 60; // secondes
 
 type Lang = "fr" | "en";
+const revisedFrenchArticles = new Map(
+  [priceActionArticle, riskManagementArticle].map((article) => [article.slug, article]),
+);
 
 // Convertit le corps (texte/Markdown léger) en blocs rendus par <Article>.
 // Règles : 1er paragraphe = chapô · ligne « ## » = sous-titre · « > » = citation · sinon paragraphe.
@@ -60,7 +64,7 @@ export async function getArticles(lang: Lang): Promise<Article[]> {
       .map(rowToArticle)
       .filter((a): a is Article => a !== null);
     return mapped.length
-      ? mapped.map((article) => lang === "fr" && article.slug === priceActionArticle.slug ? priceActionArticle : article)
+      ? mapped.map((article) => lang === "fr" ? revisedFrenchArticles.get(article.slug) ?? article : article)
       : fallback;
   } catch {
     return fallback;

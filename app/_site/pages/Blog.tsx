@@ -15,11 +15,8 @@ const RISK = "/blog/gestion-du-risque-la-variable-que-tu-controles";
 const ROUTINE = "/blog/routine-execution-impermeable";
 const PSYCHOLOGY = "/blog/pourquoi-90-pourcent-des-traders-echouent";
 
-const cardCopy: Partial<Record<string, { title: string; intro: string; excerpt: string; linkLabel: string }>> = {
+const cardCopy: Partial<Record<string, { title?: string; intro?: string; excerpt?: string; linkLabel: string }>> = {
   [RISK]: {
-    title: "Gestion du risque : la seule variable que tu peux réellement encadrer",
-    intro: "Tu ne contrôles ni la direction du marché, ni le résultat d'un trade isolé.",
-    excerpt: "Découvre comment la gestion du risque en trading, le money management et le calcul de la taille de position permettent de mieux encadrer ton exposition financière.",
     linkLabel: "Comprendre la gestion du risque en trading",
   },
   [PSYCHOLOGY]: {

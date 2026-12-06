@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" font-family="system-ui, sans-serif">
+  <rect width="680" height="380" fill="#0B0B0D"/>
+  <rect x="36" y="75" width="590" height="160" fill="#C9A227" opacity=".10"/>
+  <rect x="36" y="235" width="590" height="80" fill="#E26B62" opacity=".13"/>
+  <path d="M36 75 H626" fill="none" stroke="#E2BD50" stroke-width="2"/>
+  <text x="40" y="66" text-anchor="start" font-size="23" fill="#E2BD50">Take profit · 2R</text>
+  <path d="M36 235 H626" fill="none" stroke="#E4E4E7" stroke-width="2"/>
+  <text x="40" y="226" text-anchor="start" font-size="23" fill="#E4E4E7">Entrée fictive</text>
+  <path d="M36 315 H626" fill="none" stroke="#F38C85" stroke-width="2"/>
+  <text x="40" y="306" text-anchor="start" font-size="23" fill="#F38C85">Stop loss · 1R</text>
+  <path d="M226 235 L264 217 L305 224 L350 183 L401 199 L460 143 L520 155 L590 75" fill="none" stroke="#E2BD50" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M226 235 L267 245 L312 240 L365 269 L423 259 L480 290 L538 284 L590 315" fill="none" stroke="#F38C85" stroke-width="5" stroke-dasharray="11 7" stroke-linejoin="round"/>
+  <text x="39" y="354" text-anchor="start" font-size="21" fill="#E2BD50">Scénario favorable</text>
+  <text x="370" y="354" text-anchor="start" font-size="21" fill="#F38C85">Scénario défavorable</text>
+</svg>

@@ -2,12 +2,12 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { PRICE_ACTION_PATH } from "./nav";
+import { refreshedContentPaths } from "./nav";
 
 export default function PageCopy({
   updated,
   children,
-  paths = ["/", "/vision", "/blog", "/contact", PRICE_ACTION_PATH],
+  paths = ["/", ...refreshedContentPaths],
 }: {
   updated: ReactNode;
   children: ReactNode;

@@ -7,6 +7,7 @@ import { LinkButton } from "../primitives";
 import { PATHS } from "../nav";
 import { useGo } from "../useGo";
 import { AUTHOR, type Article as ArticleType } from "../articles";
+import { DrawdownCalculator, PositionSizeCalculator } from "../RiskCalculators";
 
 export default function Article({ article }: { article: ArticleType }) {
   const navigate = useGo();
@@ -55,6 +56,30 @@ export default function Article({ article }: { article: ArticleType }) {
                 ))}
               </ul>
             );
+            if (b.t === "linkedParagraph") return (
+              <p key={i} className="mb-6">
+                {b.before}<Link href={b.link.href} className="text-[#C9A227] underline underline-offset-4 hover:text-white">{b.link.label}</Link>{b.after}
+              </p>
+            );
+            if (b.t === "table") return (
+              <div key={i} tabIndex={0} role="region" aria-label={b.label}
+                className="mb-6 overflow-x-auto rounded-sm border border-zinc-800 focus-visible:outline focus-visible:outline-[#C9A227]">
+                <table className="w-full min-w-[22rem] text-sm">
+                  <thead className="bg-[#111114] text-white">
+                    <tr>{b.headers.map((header) => <th key={header} scope="col" className="px-3 py-3 text-left">{header}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {b.rows.map(([heading, ...cells]) => (
+                      <tr key={heading} className="border-t border-zinc-800">
+                        <th scope="row" className="px-3 py-2 text-left font-medium">{heading}</th>
+                        {cells.map((cell, index) => <td key={b.headers[index + 1]} className="whitespace-nowrap px-3 py-2 tabular-nums">{cell}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+            if (b.t === "calculator") return b.kind === "position" ? <PositionSizeCalculator key={i} /> : <DrawdownCalculator key={i} />;
             if (b.t === "quote") return (
               <div key={i} className="bg-[#111114] border-l-4 border-[#7A0F0F] p-6 my-10">
                 <p className="font-bold text-white m-0">&quot;{b.text}&quot;</p>
@@ -75,7 +100,11 @@ export default function Article({ article }: { article: ArticleType }) {
             <section className="mt-16 bg-gradient-to-br from-[#0B0B0D] to-[#111114] border border-zinc-800 p-6 sm:p-8 rounded-sm text-center">
               <h2 className="text-xl font-bold text-white mb-4">{article.cta.title}</h2>
               <div className="text-zinc-400 text-sm space-y-3 mb-6 max-w-lg mx-auto">
-                {article.cta.paragraphs.map((text) => <p key={text}>{text}</p>)}
+                {article.cta.paragraphs.map((paragraph) => typeof paragraph === "string" ? <p key={paragraph}>{paragraph}</p> : (
+                  <ul key={paragraph.items[0]} className="mx-auto w-fit list-disc space-y-1 pl-5 text-left">
+                    {paragraph.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                ))}
               </div>
               <div className="flex flex-col items-center gap-3">
                 {article.cta.links.map(({ href, label }, index) => (

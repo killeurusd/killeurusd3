@@ -118,8 +118,9 @@ const readingText = blocks.flatMap((block) => {
   if ("text" in block) return [block.text];
   if (block.t === "image") return block.caption ? [block.caption] : [];
   if (block.t === "list") return block.items;
-  return block.items.map(({ label }) => label);
-}).concat(cta.title, cta.paragraphs).join(" ");
+  if (block.t === "links") return block.items.map(({ label }) => label);
+  return [];
+}).concat(cta.title, cta.paragraphs.flatMap((paragraph) => typeof paragraph === "string" ? [paragraph] : paragraph.items)).join(" ");
 const readTime = Math.ceil(readingText.trim().split(/\s+/).length / 220);
 
 export const priceActionArticle: Article = {

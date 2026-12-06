@@ -274,3 +274,10 @@ Quand la vente en ligne sera retenue, définir le parcours d’achat et de livra
 - Métadonnées, canonical, sitemap et liens vers les ressources existantes vérifiés en local. Références externes contrôlées auprès de l’AMF, de REGAFI et de CME Group. [Registre](REGISTRE_VERSIONS_KILLEURUSD.md)
 - Calculs de pips et de spread, devises de cotation, saisies invalides, réinitialisation et absence de transmission des saisies vérifiés dans le navigateur. Les treize ancres et le rendu sur quatre largeurs ont été testés.
 - Avant publication, valider le contenu et l’attribution à Rayane et renseigner la date réelle. Ajouter les liens contextuels depuis les pages existantes après publication et les liens vers les pages 16 à 18 après création des destinations.
+
+
+### 2026-12-06 — Guide Analyse technique FR
+
+- Nouvelle page B avec le texte du ZIP, sommaire de seize ancres, cinq tableaux, 23 schémas répartis en huit ensembles, simulateur de chandeliers OHLC, quiz et dix FAQ. Carte ajoutée au blog. [Registre](REGISTRE_VERSIONS_KILLEURUSD.md)
+- Vérification locale du rendu à quatre largeurs, du sommaire, de la FAQ au clavier, des schémas et des dix destinations internes disponibles. La nouvelle URL figure dans le sitemap de B et renvoie une 404 dans la version A.
+- Avant publication, valider le contenu, l’attribution à Rayane et les huit questions et réponses rédigées à partir des thèmes du ZIP. Renseigner la date réelle. Ajouter les liens vers le journal et le plan de trading PDF quand ils seront disponibles, puis les liens contextuels entrants après publication.

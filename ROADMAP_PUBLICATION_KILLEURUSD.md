@@ -261,3 +261,9 @@ Quand la vente en ligne sera retenue, définir le parcours d’achat et de livra
 - Version B d’après le ZIP fourni. Statistique non sourcée retirée du texte, URL et date du 12 octobre 2023 conservées. Signature Rayane, tableau, deux visuels, auto-évaluation locale et six FAQ intégrés. Titre, résumé et durée de 15 minutes synchronisés sur la carte du blog.
 - Vérification locale du texte, de l’exemple fictif, des métadonnées, du sitemap, des liens et du rendu à quatre largeurs. Les cas de l’auto-évaluation, la copie, la réinitialisation et l’absence de requête liée aux réponses ont été testés. Les deux versions sont dans le [registre](REGISTRE_VERSIONS_KILLEURUSD.md).
 - Avant publication, valider les explications, la citation et les observations avec la méthode enseignée, ainsi que la présentation du coaching et les disponibilités de la cohorte. Ajouter les liens des futures ressources après création des destinations.
+
+### 2026-12-06 — Guide Apprendre le trading FR
+
+- Nouvelle page B avec le texte du ZIP, sommaire de dix ancres, deux tableaux, visuels, dix FAQ et carte Blog de 16 minutes. Le parcours local compte vingt objectifs. Les deux dernières actions de la quatrième semaine partagent une case pour respecter les cinq objectifs par semaine. Les actions restent détaillées dans le texte.
+- PDF gratuit A4 de douze pages et six liens cliquables, téléchargé en local sur ordinateur et mobile. Navigation, copie du bilan, progression, réinitialisation, rendu et sitemap vérifiés. [Registre](REGISTRE_VERSIONS_KILLEURUSD.md)
+- Avant publication, valider l’attribution à Rayane et le contenu du guide, puis renseigner la date réelle. Ajouter les liens contextuels entrants sur les pages existantes après publication et les liens vers les pages 15 à 18 après leur création.

@@ -12,6 +12,8 @@ La [roadmap de publication](ROADMAP_PUBLICATION_KILLEURUSD.md) de cette branche 
 | Blog & Analyses FR | **B — Blog & Analyses FR — Texte SEO intégré** | [Code de la page](https://github.com/killeurusd/killeurusd3/blob/5c2e0d00007d0a21640dc718928b17268fef51a4/app/_site/pages/Blog.tsx) · [Texte SEO fourni](docs/seo/B-blog-fr-texte-seo-fourni.md) | [Ouvrir B](http://127.0.0.1:41735/blog) |
 | Contact FR | **A — Contact FR — Version d’origine** | [Code de la page](https://github.com/killeurusd/killeurusd3/blob/ca6441a0d46eb63ad87d61a060963efb4511844a/app/_site/pages/Contact.tsx) | [Ouvrir A](http://127.0.0.1:41736/contact) |
 | Contact FR | **B — Contact FR — Texte SEO intégré** | [Code de la page](https://github.com/killeurusd/killeurusd3/blob/accdb0880ca220fabce013f0f42f770e39cc20ed/app/_site/pages/Contact.tsx) · [Texte SEO fourni](docs/seo/B-contact-fr-texte-seo-fourni.md) | [Ouvrir B](http://127.0.0.1:41735/contact) |
+| Price Action institutionnel FR | **A — Price Action institutionnel FR — Version d’origine** | [Contenu de l’article](https://github.com/killeurusd/killeurusd3/blob/26d8037ebc73fb71098fdecb57d0f019f22324eb/app/_site/articles.ts) | [Ouvrir A](http://127.0.0.1:41736/blog/mecanique-price-action-institutionnel) |
+| Price Action institutionnel FR | **B — Price Action institutionnel FR — Texte SEO et schéma** | [Contenu de l’article](https://github.com/killeurusd/killeurusd3/blob/6973e1c0d00b15e8dde3e5b82f397c5878c6cf20/app/_site/price-action-article.ts) · [Texte SEO fourni](docs/seo/B-price-action-fr-texte-seo-fourni.md) | [Ouvrir B](http://127.0.0.1:41735/blog/mecanique-price-action-institutionnel) |
 
 ## Documents SEO
 

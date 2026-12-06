@@ -255,3 +255,9 @@ Quand la vente en ligne sera retenue, définir le parcours d’achat et de livra
 - Version B d’après le ZIP fourni. Texte, schéma du cycle, frise des quatre étapes, checklist interactive de dix points et cinq questions de FAQ intégrés. Date du 15 septembre 2023 et signature Rayane. Titre, résumé et durée de 9 minutes synchronisés sur la carte du blog.
 - Vérification locale du texte, de la copie des dix états, de la réinitialisation, de la FAQ au clavier, des liens, du sitemap et du rendu à quatre largeurs. Les deux versions sont dans le [registre](REGISTRE_VERSIONS_KILLEURUSD.md).
 - Avant publication, valider les durées indicatives et la checklist avec la méthode enseignée, ainsi que la présentation du coaching et les disponibilités de la cohorte. Ajouter les futurs liens vers le journal, le plan de trading PDF et le guide débutant après création de ces pages.
+
+### 2026-12-06 — Article Psychologie du trading FR
+
+- Version B d’après le ZIP fourni. Statistique non sourcée retirée du texte, URL et date du 12 octobre 2023 conservées. Signature Rayane, tableau, deux visuels, auto-évaluation locale et six FAQ intégrés. Titre, résumé et durée de 15 minutes synchronisés sur la carte du blog.
+- Vérification locale du texte, de l’exemple fictif, des métadonnées, du sitemap, des liens et du rendu à quatre largeurs. Les cas de l’auto-évaluation, la copie, la réinitialisation et l’absence de requête liée aux réponses ont été testés. Les deux versions sont dans le [registre](REGISTRE_VERSIONS_KILLEURUSD.md).
+- Avant publication, valider les explications, la citation et les observations avec la méthode enseignée, ainsi que la présentation du coaching et les disponibilités de la cohorte. Ajouter les liens des futures ressources après création des destinations.

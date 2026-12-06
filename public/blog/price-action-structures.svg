@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="570" viewBox="0 0 640 570" font-family="system-ui, sans-serif">
+  <rect width="640" height="570" fill="#0B0B0D"/>
+  <g fill="#111114" stroke="#27272A">
+    <rect x="16" y="16" width="608" height="168" rx="4"/>
+    <rect x="16" y="201" width="608" height="168" rx="4"/>
+    <rect x="16" y="386" width="608" height="168" rx="4"/>
+  </g>
+  <g fill="#F4F4F5" font-size="29" font-weight="700">
+    <text x="40" y="58">Structure haussière</text>
+    <text x="40" y="243">Structure baissière</text>
+    <text x="40" y="428">Consolidation</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+    <path d="M42 163 L112 132 L174 149 L249 108 L313 127 L390 94 L452 110 L528 77 L595 89" stroke="#C9A227"/>
+    <path d="M42 260 L112 294 L174 276 L249 316 L313 298 L390 338 L452 320 L528 355 L595 340" stroke="#E26B62"/>
+    <path d="M42 516 L112 463 L174 516 L249 470 L313 514 L390 465 L452 514 L528 464 L595 509" stroke="#C9A227"/>
+  </g>
+  <path d="M40 455 H600 M40 525 H600" fill="none" stroke="#71717A" stroke-width="2" stroke-dasharray="7 6"/>
+</svg>

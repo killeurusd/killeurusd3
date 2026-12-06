@@ -5,13 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { navLinks, PATHS } from "./nav";
+import { navLinks, PATHS, PRICE_ACTION_PATH } from "./nav";
 import logo from "../../public/logo.png";
 
 export default function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const programmeHref = pathname === "/" ? "#programme" : ["/vision", "/blog", "/contact"].includes(pathname) ? "/#programme" : PATHS.home;
+  const programmeHref = pathname === "/" ? "#programme" : ["/vision", "/blog", "/contact", PRICE_ACTION_PATH].includes(pathname) ? "/#programme" : PATHS.home;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);

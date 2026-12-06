@@ -1,5 +1,6 @@
 import { articles as frFallback, type Article, type Block } from "./articles";
 import { articlesEn as enFallback } from "./articles-en";
+import { priceActionArticle } from "./price-action-article";
 
 // Source des articles : Google Sheets (via le web app Apps Script) si branché,
 // sinon repli sur les articles intégrés (le site fonctionne sans config).
@@ -58,7 +59,9 @@ export async function getArticles(lang: Lang): Promise<Article[]> {
       .filter((r) => String(r.lang || "fr").toLowerCase().startsWith(lang) && String(r.published ?? "true").toLowerCase() !== "false")
       .map(rowToArticle)
       .filter((a): a is Article => a !== null);
-    return mapped.length ? mapped : fallback;
+    return mapped.length
+      ? mapped.map((article) => lang === "fr" && article.slug === priceActionArticle.slug ? priceActionArticle : article)
+      : fallback;
   } catch {
     return fallback;
   }

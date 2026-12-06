@@ -17,11 +17,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const article = await getArticle("fr", slug);
   if (!article) return {};
+  const author = article.author;
   return {
     title: article.metaTitle,
     description: article.metaDescription,
     alternates: { canonical: `/blog/${article.slug}` },
-    openGraph: { type: "article", title: article.title, description: article.excerpt, publishedTime: article.date },
+    ...(author && { authors: [{ name: author.name, url: author.href }], robots: { index: true, follow: true } }),
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.excerpt,
+      publishedTime: article.date,
+      ...(author && article.cover && { images: [article.cover] }),
+    },
   };
 }
 
@@ -36,9 +44,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     headline: article.title,
     description: article.excerpt,
     datePublished: article.date,
-    dateModified: article.date,
-    author: { "@type": "Person", name: AUTHOR },
-    publisher: { "@type": "Organization", name: "KILLEUR USD", logo: { "@type": "ImageObject", url: "https://www.killeurusd.com/logo.png" } },
+    ...(article.author ? {
+      articleSection: article.category,
+      inLanguage: "fr",
+      ...(article.cover && { image: new URL(article.cover, "https://www.killeurusd.com").href }),
+    } : { dateModified: article.date }),
+    author: article.author
+      ? { "@type": "Person", name: article.author.name, url: new URL(article.author.href, "https://www.killeurusd.com").href }
+      : { "@type": "Person", name: AUTHOR },
+    publisher: { "@type": "Organization", name: article.author ? "KILLEURUSD" : "KILLEUR USD", logo: { "@type": "ImageObject", url: "https://www.killeurusd.com/logo.png" } },
     mainEntityOfPage: `https://www.killeurusd.com/blog/${article.slug}`,
   };
 

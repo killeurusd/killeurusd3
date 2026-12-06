@@ -19,6 +19,7 @@ export type PageKey = keyof typeof PATHS;
 
 // Article unique publié pour l'instant (le blog en liste 3, un seul a du contenu).
 export const ARTICLE_SLUG = "pourquoi-90-pourcent-des-traders-echouent";
+export const PRICE_ACTION_PATH = "/blog/mecanique-price-action-institutionnel";
 
 export const navLinks: { name: string; href: string }[] = [
   { name: "Le Programme", href: PATHS.home },

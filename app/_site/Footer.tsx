@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { footerNav, footerLegal, PATHS } from "./nav";
+import { footerNav, footerLegal, PATHS, PRICE_ACTION_PATH } from "./nav";
 import logo from "../../public/logo.png";
 import PageCopy from "./PageCopy";
 
@@ -28,7 +28,7 @@ export default function Footer() {
                 <li key={l.href}>
                   {l.href === PATHS.home ? (
                     <PageCopy
-                      paths={["/vision", "/blog", "/contact"]}
+                      paths={["/vision", "/blog", "/contact", PRICE_ACTION_PATH]}
                       updated={<Link href="/#programme" className="transition-colors text-sm text-zinc-400 hover:text-white">{l.name}</Link>}
                     >
                       <Link href={l.href} className="transition-colors text-sm text-zinc-400 hover:text-white">{l.name}</Link>

@@ -1,3 +1,5 @@
+import { priceActionArticle } from "./price-action-article";
+
 // Source unique des articles de blog : alimente la liste (/blog), les pages
 // d'article (/blog/[slug]), le sitemap et le JSON-LD BlogPosting (SEO/GEO).
 
@@ -5,9 +7,14 @@ export type Block =
   | { t: "lead"; text: string }
   | { t: "p"; text: string }
   | { t: "h2"; text: string }
+  | { t: "h3"; text: string }
+  | { t: "list"; items: string[] }
+  | { t: "links"; items: ArticleLink[] }
   | { t: "quote"; text: string }
   // Image / graphique au milieu de l'article (src = chemin dans /public ou URL).
-  | { t: "image"; src: string; alt?: string; caption?: string };
+  | { t: "image"; src: string; alt?: string; caption?: string; width?: number; height?: number };
+
+type ArticleLink = { href: string; label: string };
 
 export type Article = {
   slug: string;
@@ -21,6 +28,8 @@ export type Article = {
   metaDescription: string;
   cover?: string; // image de couverture (chemin /public ou URL)
   blocks: Block[];
+  author?: { name: string; href: string };
+  cta?: { title: string; paragraphs: string[]; links: ArticleLink[]; back: ArticleLink };
 };
 
 export const AUTHOR = 'RAYANE "RAYSS"';
@@ -75,33 +84,7 @@ export const articles: Article[] = [
       { t: "p", text: "Le top 10 % ne possède pas un setup secret. Il possède un processus : une thèse de marché écrite avant l'ouverture, une invalidation définie avant l'entrée, une taille de position calculée sur le risque et non sur l'envie, et un journal qui transforme chaque trade en donnée. La régularité n'est pas un talent, c'est la conséquence mécanique d'un cadre que l'on refuse de trahir, surtout les jours où l'on en a le moins envie." },
     ],
   },
-  {
-    slug: "mecanique-price-action-institutionnel",
-    title: "La mécanique sous-jacente du Price Action institutionnel",
-    category: "Méthode",
-    date: "2023-09-28",
-    dateLabel: "28 septembre 2023",
-    readTime: "8 min",
-    excerpt:
-      "Derrière chaque mouvement « imprévisible » se cache une logique de liquidité. Lire le prix comme un acteur institutionnel, pas comme un parieur.",
-    metaTitle: "La mécanique du Price Action institutionnel | KILLEURUSD",
-    metaDescription:
-      "Liquidité, offre et demande, zones de déséquilibre : comprendre la mécanique réelle du prix institutionnel au lieu d'empiler les indicateurs.",
-    cover: "/blog/price-action-cover.svg",
-    blocks: [
-      { t: "lead", text: "Le « Price Action » est devenu un mot-valise. Pour la plupart, il se résume à reconnaître trois bougies. Pour un acteur institutionnel, c'est tout l'inverse : une lecture de l'endroit où se trouve la liquidité, et de qui a intérêt à la prendre." },
-      { t: "h2", text: "Le marché est une enchère, pas un graphique" },
-      { t: "p", text: "Avant d'être une courbe, le marché est un mécanisme d'enchères continu : des ordres d'achat et de vente qui se rencontrent. Un prix monte non pas parce qu'une figure est « haussière », mais parce que la demande absorbe l'offre disponible à ce niveau. Tant que tu raisonnes en figures et non en flux, tu décris le passé au lieu d'anticiper le déséquilibre." },
-      { t: "h2", text: "La liquidité : le carburant des mouvements" },
-      { t: "p", text: "Les gros intervenants ne peuvent pas exécuter une position massive d'un seul coup sans faire déraper le prix contre eux. Ils ont besoin de contrepartie, c'est-à-dire de liquidité. Or la liquidité se concentre là où les particuliers placent mécaniquement leurs stops : au-dessus des sommets évidents, sous les creux évidents. C'est pourquoi le prix vient si souvent « chercher » ces niveaux avant de repartir dans l'autre sens. Ce n'est pas une malédiction, c'est de l'ingénierie d'exécution." },
-      { t: "quote", text: "Le prix ne te piège pas. Il va simplement là où se trouvent les ordres dont les institutions ont besoin pour se remplir." },
-      { t: "h2", text: "Déséquilibre, retour, continuation" },
-      { t: "p", text: "Une impulsion violente laisse derrière elle une zone de déséquilibre : un intervalle de prix traversé trop vite pour que tous les ordres y soient servis. Le marché a une tendance statistique à revenir y combler ce vide avant de reprendre sa direction. Identifier ces zones, attendre le retour, et n'agir que lorsque le déséquilibre est confirmé : voilà une lecture spatiale qui ne dépend d'aucun indicateur en retard." },
-      { t: "image", src: "/blog/price-action-liquidity.svg", alt: "Repli du prix dans une zone de demande puis continuation vers la liquidité", caption: "Repli dans la zone de demande, puis continuation vers la liquidité." },
-      { t: "h2", text: "De la théorie à l'exécution" },
-      { t: "p", text: "Cette mécanique n'a aucune valeur sans cadre d'exécution. Savoir où se trouve la liquidité ne sert à rien si l'on entre sans invalidation claire ni gestion du risque. La méthode et la discipline sont les deux faces d'une même pièce : l'une dit où regarder, l'autre dit quand agir et combien risquer." },
-    ],
-  },
+  priceActionArticle,
   {
     slug: "routine-execution-impermeable",
     title: "Structurer une routine d'exécution imperméable",

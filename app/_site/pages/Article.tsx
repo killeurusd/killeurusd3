@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ChevronRight, Users } from "lucide-react";
 import { Button } from "../ui";
+import { LinkButton } from "../primitives";
 import { PATHS } from "../nav";
 import { useGo } from "../useGo";
 import { AUTHOR, type Article as ArticleType } from "../articles";
@@ -21,9 +22,13 @@ export default function Article({ article }: { article: ArticleType }) {
           <span className="text-[#C9A227] font-bold tracking-wider uppercase text-xs block mb-4">{article.category} • {article.readTime} de lecture</span>
           <h1 className="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-8">{article.title}</h1>
           <div className="flex items-center border-b border-zinc-800 pb-8">
-            <div className="w-10 h-10 bg-zinc-800 rounded-full mr-4 flex items-center justify-center text-zinc-400"><Users size={20} /></div>
+            <div className="w-10 h-10 bg-zinc-800 rounded-full mr-4 flex items-center justify-center text-zinc-400"><Users size={20} aria-hidden /></div>
             <div>
-              <div className="text-white font-bold text-sm">{AUTHOR}</div>
+              <div className="text-white font-bold text-sm">
+                {article.author ? (
+                  <Link href={article.author.href} className="hover:text-[#C9A227]">{article.author.name}</Link>
+                ) : AUTHOR}
+              </div>
               <div className="text-zinc-400 text-xs">FONDATEUR &amp; HEAD TRADER · <time dateTime={article.date}>{article.dateLabel}</time></div>
             </div>
           </div>
@@ -37,6 +42,19 @@ export default function Article({ article }: { article: ArticleType }) {
           {article.blocks.map((b, i) => {
             if (b.t === "lead") return <p key={i} className="text-xl text-white font-medium mb-8">{b.text}</p>;
             if (b.t === "h2") return <h2 key={i} className="text-2xl font-bold text-white mt-12 mb-6">{b.text}</h2>;
+            if (b.t === "h3") return <h3 key={i} className="text-xl font-bold text-white mt-8 mb-4">{b.text}</h3>;
+            if (b.t === "list") return (
+              <ul key={i} className="list-disc space-y-2 pl-6 mb-6 marker:text-[#C9A227]">
+                {b.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            );
+            if (b.t === "links") return (
+              <ul key={i} className="list-disc space-y-2 pl-6 mb-6 marker:text-[#C9A227]">
+                {b.items.map(({ href, label }) => (
+                  <li key={href}><Link href={href} className="text-[#C9A227] underline underline-offset-4 hover:text-white">{label}</Link></li>
+                ))}
+              </ul>
+            );
             if (b.t === "quote") return (
               <div key={i} className="bg-[#111114] border-l-4 border-[#7A0F0F] p-6 my-10">
                 <p className="font-bold text-white m-0">&quot;{b.text}&quot;</p>
@@ -44,7 +62,7 @@ export default function Article({ article }: { article: ArticleType }) {
             );
             if (b.t === "image") return (
               <figure key={i} className="my-10">
-                <img src={b.src} alt={b.alt || ""} loading="lazy" className="w-full h-auto rounded-sm border border-zinc-800" />
+                <img src={b.src} alt={b.alt || ""} width={b.width} height={b.height} loading="lazy" className="w-full h-auto rounded-sm border border-zinc-800" />
                 {b.caption && <figcaption className="text-center text-zinc-500 text-xs mt-3 uppercase tracking-wider">{b.caption}</figcaption>}
               </figure>
             );
@@ -52,11 +70,31 @@ export default function Article({ article }: { article: ArticleType }) {
           })}
         </div>
 
-        <div className="mt-16 bg-gradient-to-br from-[#0B0B0D] to-[#111114] border border-zinc-800 p-8 rounded-sm text-center">
-          <h3 className="text-xl font-bold text-white mb-4">Prêt à imposer ta rigueur au marché ?</h3>
-          <p className="text-zinc-400 text-sm mb-6 max-w-md mx-auto">Rejoins l'écosystème KILLEURUSD et déploie une gestion asymétrique de ton portefeuille.</p>
-          <Button onClick={() => navigate("checkout")}>Accéder au programme</Button>
-        </div>
+        {article.cta ? (
+          <>
+            <section className="mt-16 bg-gradient-to-br from-[#0B0B0D] to-[#111114] border border-zinc-800 p-6 sm:p-8 rounded-sm text-center">
+              <h2 className="text-xl font-bold text-white mb-4">{article.cta.title}</h2>
+              <div className="text-zinc-400 text-sm space-y-3 mb-6 max-w-lg mx-auto">
+                {article.cta.paragraphs.map((text) => <p key={text}>{text}</p>)}
+              </div>
+              <div className="flex flex-col items-center gap-3">
+                {article.cta.links.map(({ href, label }, index) => (
+                  <LinkButton key={href} href={href} variant={index === 0 ? "primary" : "outline"}>{label}</LinkButton>
+                ))}
+              </div>
+            </section>
+            <Link href={article.cta.back.href} className="mt-8 inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white">
+              <ChevronRight aria-hidden className="w-4 h-4 rotate-180" />
+              {article.cta.back.label}
+            </Link>
+          </>
+        ) : (
+          <div className="mt-16 bg-gradient-to-br from-[#0B0B0D] to-[#111114] border border-zinc-800 p-8 rounded-sm text-center">
+            <h3 className="text-xl font-bold text-white mb-4">Prêt à imposer ta rigueur au marché ?</h3>
+            <p className="text-zinc-400 text-sm mb-6 max-w-md mx-auto">Rejoins l'écosystème KILLEURUSD et déploie une gestion asymétrique de ton portefeuille.</p>
+            <Button onClick={() => navigate("checkout")}>Accéder au programme</Button>
+          </div>
+        )}
       </div>
     </div>
   );

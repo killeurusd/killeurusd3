@@ -78,7 +78,7 @@ export default async function ArticleEn({ params }: { params: Promise<{ slug: st
                   {b.caption && <figcaption className="text-center text-zinc-500 text-xs mt-3 uppercase tracking-wider">{b.caption}</figcaption>}
                 </figure>
               );
-              return <p key={i} className="mb-6">{b.text}</p>;
+              if (b.t === "p") return <p key={i} className="mb-6">{b.text}</p>;
             })}
           </div>
           <div className="mt-16 bg-gradient-to-br from-[#0B0B0D] to-[#111114] border border-zinc-800 p-8 rounded-sm text-center">

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="290" viewBox="0 0 640 290" font-family="system-ui, sans-serif">
+  <rect width="640" height="290" fill="#0B0B0D"/>
+  <text x="320" y="38" text-anchor="middle" fill="#F4F4F5" font-size="26" font-weight="700">Cotation fictive EUR/USD</text>
+  <rect x="30" y="60" width="220" height="86" rx="7" fill="#111114" stroke="#4C4123" stroke-width="2"/>
+  <rect x="390" y="60" width="220" height="86" rx="7" fill="#111114" stroke="#4C4123" stroke-width="2"/>
+  <text x="140" y="90" text-anchor="middle" fill="#F4F4F5" font-size="24">Bid · Vente</text>
+  <text x="500" y="90" text-anchor="middle" fill="#F4F4F5" font-size="24">Ask · Achat</text>
+  <text x="140" y="127" text-anchor="middle" fill="#F4F4F5" font-size="32" font-weight="700">1,08500</text>
+  <text x="500" y="127" text-anchor="middle" fill="#F4F4F5" font-size="32" font-weight="700">1,08512</text>
+  <path d="M145 169H495M158 159L145 169L158 179M482 159L495 169L482 179" fill="none" stroke="#E2BD50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="211" text-anchor="middle" fill="#E2BD50" font-size="28" font-weight="700">Spread : 1,2 pip</text>
+  <text x="320" y="259" text-anchor="middle" fill="#D4D4D8" font-size="24">0,10 lot · 1 USD/pip · coût 1,20 USD</text>
+</svg>

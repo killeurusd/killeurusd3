@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" font-family="system-ui, sans-serif">
+  <rect width="640" height="340" fill="#0B0B0D"/>
+  <text x="320" y="35" text-anchor="middle" fill="#F4F4F5" font-size="26" font-weight="700">Exemple EUR/USD · 0,10 lot</text>
+  <rect x="24" y="128" width="220" height="82" rx="7" fill="#111114" stroke="#4C4123" stroke-width="2"/>
+  <text x="134" y="158" text-anchor="middle" fill="#F4F4F5" font-size="22" font-weight="700">Ouverture Ask</text>
+  <text x="134" y="192" text-anchor="middle" fill="#E2BD50" font-size="31" font-weight="700">1,0850</text>
+  <rect x="402" y="65" width="215" height="97" rx="7" fill="#111114" stroke="#4C4123" stroke-width="2"/>
+  <rect x="402" y="176" width="215" height="97" rx="7" fill="#111114" stroke="#4C4123" stroke-width="2"/>
+  <path d="M244 169H274L312 123L347 136L393 112M381 110L393 112L387 123" fill="none" stroke="#E2BD50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M244 169H274L313 217L350 207L393 225M385 214L393 225L380 229" fill="none" stroke="#F38C85" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6"/>
+  <text x="509" y="101" text-anchor="middle" fill="#F4F4F5" font-size="23" font-weight="700">Clôture Bid 1,0870</text>
+  <text x="509" y="137" text-anchor="middle" fill="#E2BD50" font-size="22" font-weight="700">+20 pips · +20 USD</text>
+  <text x="509" y="212" text-anchor="middle" fill="#F4F4F5" font-size="23" font-weight="700">Clôture Bid 1,0830</text>
+  <text x="509" y="248" text-anchor="middle" fill="#F38C85" font-size="22" font-weight="700">−20 pips · −20 USD</text>
+  <text x="320" y="315" text-anchor="middle" fill="#D4D4D8" font-size="22">Deux scénarios fictifs · résultat brut théorique</text>
+</svg>

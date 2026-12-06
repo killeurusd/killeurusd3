@@ -5,6 +5,7 @@ import { riskManagementArticle } from "./risk-management-article";
 import { routineArticle } from "./routine-article";
 import { tradingPsychologyArticle } from "./trading-psychology-article";
 import { beginnerTradingGuide } from "./beginner-trading-guide";
+import { beginnerForexGuide } from "./beginner-forex-guide";
 
 // Source des articles : Google Sheets (via le web app Apps Script) si branché,
 // sinon repli sur les articles intégrés (le site fonctionne sans config).
@@ -17,6 +18,8 @@ type Lang = "fr" | "en";
 const revisedFrenchArticles = new Map(
   [priceActionArticle, riskManagementArticle, routineArticle, tradingPsychologyArticle].map((article) => [article.slug, article]),
 );
+const localGuides = [beginnerTradingGuide, beginnerForexGuide];
+const localGuideSlugs = new Set(localGuides.map(({ slug }) => slug));
 
 // Convertit le corps (texte/Markdown léger) en blocs rendus par <Article>.
 // Règles : 1er paragraphe = chapô · ligne « ## » = sous-titre · « > » = citation · sinon paragraphe.
@@ -69,8 +72,8 @@ export async function getArticles(lang: Lang): Promise<Article[]> {
     if (!mapped.length) return fallback;
     if (lang === "en") return mapped;
     return [
-      beginnerTradingGuide,
-      ...mapped.filter((article) => article.slug !== beginnerTradingGuide.slug)
+      ...localGuides,
+      ...mapped.filter((article) => !localGuideSlugs.has(article.slug))
         .map((article) => revisedFrenchArticles.get(article.slug) ?? article),
     ];
   } catch {

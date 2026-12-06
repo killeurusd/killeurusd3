@@ -3,6 +3,7 @@ import { riskManagementArticle } from "./risk-management-article";
 import { routineArticle } from "./routine-article";
 import { tradingPsychologyArticle } from "./trading-psychology-article";
 import { beginnerTradingGuide } from "./beginner-trading-guide";
+import { beginnerForexGuide } from "./beginner-forex-guide";
 
 // Source unique des articles de blog : alimente la liste (/blog), les pages
 // d'article (/blog/[slug]), le sitemap et le JSON-LD BlogPosting (SEO/GEO).
@@ -16,7 +17,7 @@ export type Block =
   | { t: "links"; items: ArticleLink[] }
   | { t: "linkedParagraph"; before: string; link: ArticleLink; after: string }
   | { t: "table"; label: string; headers: string[]; rows: string[][] }
-  | { t: "calculator"; kind: "position" | "drawdown" }
+  | { t: "calculator"; kind: "position" | "drawdown" | "pips" | "spread" }
   | { t: "timeline"; steps: { title: string; phase: string; duration: string; items: string[] }[] }
   | { t: "checklist"; groups: { title: string; items: string[] }[] }
   | { t: "assessment"; groups: { title: string; items: string[]; reflection: string }[] }
@@ -36,6 +37,7 @@ export type Article = {
   slug: string;
   title: string;
   category: string;
+  categoryLabel?: string;
   date: string; // ISO (pour <time> + JSON-LD)
   dateLabel: string; // affichage FR
   readTime: string;
@@ -53,6 +55,7 @@ export const AUTHOR = 'RAYANE "RAYSS"';
 
 export const articles: Article[] = [
   beginnerTradingGuide,
+  beginnerForexGuide,
   riskManagementArticle,
   tradingPsychologyArticle,
   priceActionArticle,

@@ -12,6 +12,14 @@ import FaqAccordion from "../FaqAccordion";
 import RoutineChecklist from "../RoutineChecklist";
 import PsychologyAssessment from "../PsychologyAssessment";
 import LearningPlan from "../LearningPlan";
+import { ForexPipCalculator, ForexSpreadCalculator } from "../ForexCalculators";
+
+const calculators = {
+  position: PositionSizeCalculator,
+  drawdown: DrawdownCalculator,
+  pips: ForexPipCalculator,
+  spread: ForexSpreadCalculator,
+};
 
 export default function Article({ article }: { article: ArticleType }) {
   const navigate = useGo();
@@ -24,7 +32,7 @@ export default function Article({ article }: { article: ArticleType }) {
         </Link>
 
         <div className="mb-12">
-          <span className="text-[#C9A227] font-bold tracking-wider uppercase text-xs block mb-4">{article.category} • {article.readTime} de lecture</span>
+          <span className="text-[#C9A227] font-bold tracking-wider uppercase text-xs block mb-4">{article.categoryLabel ?? article.category} • {article.readTime} de lecture</span>
           <h1 className="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-8">{article.title}</h1>
           <div className="flex items-center border-b border-zinc-800 pb-8">
             <div className="w-10 h-10 bg-zinc-800 rounded-full mr-4 flex items-center justify-center text-zinc-400"><Users size={20} aria-hidden /></div>
@@ -161,7 +169,10 @@ function ArticleBlocks({ blocks }: { blocks: Block[] }) {
         <a href={b.link.href} download className="inline-flex rounded-sm bg-[#C9A227] px-4 py-2 text-sm font-bold text-[#0B0B0D] hover:bg-[#E2BD50] focus-visible:outline focus-visible:outline-[#C9A227]">{b.link.label}</a>
       </section>
     );
-    if (b.t === "calculator") return b.kind === "position" ? <PositionSizeCalculator key={i} /> : <DrawdownCalculator key={i} />;
+    if (b.t === "calculator") {
+      const Calculator = calculators[b.kind];
+      return <Calculator key={i} />;
+    }
     if (b.t === "timeline") return (
       <ol key={i} aria-label="Organisation d’une session de trading" className="mb-8 space-y-4 border-l border-[#C9A227]/40 pl-4 sm:pl-6">
         {b.steps.map(({ title, phase, duration, items }) => (

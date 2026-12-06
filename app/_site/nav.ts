@@ -24,7 +24,8 @@ export const RISK_MANAGEMENT_PATH = "/blog/gestion-du-risque-la-variable-que-tu-
 export const ROUTINE_PATH = "/blog/routine-execution-impermeable";
 export const PSYCHOLOGY_PATH = `/blog/${ARTICLE_SLUG}`;
 export const BEGINNER_GUIDE_PATH = "/blog/apprendre-le-trading-debutant";
-export const refreshedContentPaths = ["/vision", "/blog", "/contact", PRICE_ACTION_PATH, RISK_MANAGEMENT_PATH, ROUTINE_PATH, PSYCHOLOGY_PATH, BEGINNER_GUIDE_PATH];
+export const FOREX_GUIDE_PATH = "/blog/apprendre-forex-debutant";
+export const refreshedContentPaths = ["/vision", "/blog", "/contact", PRICE_ACTION_PATH, RISK_MANAGEMENT_PATH, ROUTINE_PATH, PSYCHOLOGY_PATH, BEGINNER_GUIDE_PATH, FOREX_GUIDE_PATH];
 
 export const navLinks: { name: string; href: string }[] = [
   { name: "Le Programme", href: PATHS.home },

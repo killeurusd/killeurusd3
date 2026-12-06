@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="250" viewBox="0 0 640 250" font-family="system-ui, sans-serif">
+  <rect width="640" height="250" fill="#0B0B0D"/>
+  <text x="320" y="47" text-anchor="middle" fill="#F4F4F5" font-size="28" font-weight="700">Les quatre principales sessions</text>
+  <path d="M84 135H556M545 125L556 135L545 145" fill="none" stroke="#E2BD50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="85" y="107" text-anchor="middle" fill="#F4F4F5" font-size="25" font-weight="700">Sydney</text>
+  <text x="241" y="107" text-anchor="middle" fill="#F4F4F5" font-size="25" font-weight="700">Tokyo</text>
+  <text x="395" y="107" text-anchor="middle" fill="#F4F4F5" font-size="25" font-weight="700">Londres</text>
+  <text x="548" y="107" text-anchor="middle" fill="#F4F4F5" font-size="25" font-weight="700">New York</text>
+  <circle cx="85" cy="135" r="7" fill="#C9A227"/>
+  <circle cx="241" cy="135" r="7" fill="#C9A227"/>
+  <circle cx="395" cy="135" r="7" fill="#C9A227"/>
+  <circle cx="548" cy="135" r="7" fill="#C9A227"/>
+  <path d="M550 161Q320 245 88 161M94 174L88 161L103 159" fill="none" stroke="#E2BD50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6"/>
+  <text x="320" y="232" text-anchor="middle" fill="#D4D4D8" font-size="23">Succession indicative des places financières</text>
+</svg>

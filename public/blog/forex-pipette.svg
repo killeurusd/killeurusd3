@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="290" viewBox="0 0 640 290" font-family="system-ui, sans-serif">
+  <rect width="640" height="290" fill="#0B0B0D"/>
+  <text x="320" y="40" text-anchor="middle" fill="#F4F4F5" font-size="26" font-weight="700">Lire les décimales d’une cotation</text>
+  <text x="246" y="108" text-anchor="middle" fill="#F4F4F5" font-size="48" font-weight="700">1,085</text>
+  <rect x="319" y="56" width="66" height="74" rx="7" fill="#111114" stroke="#4C4123" stroke-width="2"/>
+  <rect x="409" y="56" width="66" height="74" rx="7" fill="#111114" stroke="#4C4123" stroke-width="2"/>
+  <text x="352" y="108" text-anchor="middle" fill="#E2BD50" font-size="48" font-weight="700">2</text>
+  <text x="442" y="108" text-anchor="middle" fill="#E2BD50" font-size="48" font-weight="700">7</text>
+  <path d="M352 130V149H212V163" fill="none" stroke="#E2BD50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M442 130V163" fill="none" stroke="#E2BD50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="212" y="192" text-anchor="middle" fill="#F4F4F5" font-size="23" font-weight="700">Pip · 4e décimale</text>
+  <text x="442" y="192" text-anchor="middle" fill="#F4F4F5" font-size="23" font-weight="700">Pipette · 5e décimale</text>
+  <text x="212" y="225" text-anchor="middle" fill="#E2BD50" font-size="26">0,0001</text>
+  <text x="442" y="225" text-anchor="middle" fill="#E2BD50" font-size="26">0,00001</text>
+  <text x="320" y="273" text-anchor="middle" fill="#F4F4F5" font-size="27" font-weight="700">1,0850 → 1,0860 = +10 pips</text>
+</svg>

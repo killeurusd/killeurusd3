@@ -32,9 +32,6 @@ const cardCopy: Partial<Record<string, { title?: string; intro?: string; excerpt
     linkLabel: "Découvrir le Price Action institutionnel",
   },
   [ROUTINE]: {
-    title: "Structurer une routine d'exécution imperméable",
-    intro: "La différence entre un trader méthodique et un trader erratique ne tient pas toujours à sa stratégie.",
-    excerpt: "Découvre comment construire un plan de trading, structurer ta routine et utiliser un journal de trading pour analyser tes décisions.",
     linkLabel: "Construire ton plan et ta routine de trading",
   },
 };

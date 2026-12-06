@@ -2,6 +2,7 @@ import { articles as frFallback, type Article, type Block } from "./articles";
 import { articlesEn as enFallback } from "./articles-en";
 import { priceActionArticle } from "./price-action-article";
 import { riskManagementArticle } from "./risk-management-article";
+import { routineArticle } from "./routine-article";
 
 // Source des articles : Google Sheets (via le web app Apps Script) si branché,
 // sinon repli sur les articles intégrés (le site fonctionne sans config).
@@ -12,7 +13,7 @@ export const ARTICLES_REVALIDATE = 60; // secondes
 
 type Lang = "fr" | "en";
 const revisedFrenchArticles = new Map(
-  [priceActionArticle, riskManagementArticle].map((article) => [article.slug, article]),
+  [priceActionArticle, riskManagementArticle, routineArticle].map((article) => [article.slug, article]),
 );
 
 // Convertit le corps (texte/Markdown léger) en blocs rendus par <Article>.

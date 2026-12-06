@@ -8,6 +8,8 @@ import { PATHS } from "../nav";
 import { useGo } from "../useGo";
 import { AUTHOR, type Article as ArticleType } from "../articles";
 import { DrawdownCalculator, PositionSizeCalculator } from "../RiskCalculators";
+import FaqAccordion from "../FaqAccordion";
+import RoutineChecklist from "../RoutineChecklist";
 
 export default function Article({ article }: { article: ArticleType }) {
   const navigate = useGo();
@@ -80,6 +82,22 @@ export default function Article({ article }: { article: ArticleType }) {
               </div>
             );
             if (b.t === "calculator") return b.kind === "position" ? <PositionSizeCalculator key={i} /> : <DrawdownCalculator key={i} />;
+            if (b.t === "timeline") return (
+              <ol key={i} aria-label="Organisation d’une session de trading" className="mb-8 space-y-4 border-l border-[#C9A227]/40 pl-4 sm:pl-6">
+                {b.steps.map(({ title, phase, duration, items }) => (
+                  <li key={title} className="rounded-sm border border-zinc-800 bg-[#111114] p-4 sm:p-5">
+                    <p className="mb-1 text-xs font-bold uppercase tracking-wider text-[#C9A227]">{phase}</p>
+                    <h3 className="mb-2 text-lg font-bold text-white">{title}</h3>
+                    <p className="mb-3 text-sm text-zinc-400">{duration}</p>
+                    <ul className="list-disc space-y-1 pl-5 text-base marker:text-[#C9A227]">
+                      {items.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            );
+            if (b.t === "checklist") return <RoutineChecklist key={i} groups={b.groups} />;
+            if (b.t === "faq") return <FaqAccordion key={i} items={b.items} idPrefix="routine-faq" />;
             if (b.t === "quote") return (
               <div key={i} className="bg-[#111114] border-l-4 border-[#7A0F0F] p-6 my-10">
                 <p className="font-bold text-white m-0">&quot;{b.text}&quot;</p>

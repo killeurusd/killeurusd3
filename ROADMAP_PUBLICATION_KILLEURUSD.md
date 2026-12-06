@@ -243,3 +243,9 @@ Quand la vente en ligne sera retenue, définir le parcours d’achat et de livra
 - Version B intégrée d’après le texte fourni. Date originale du 28 septembre 2023, graphiques et composant auteur conservés. Signature « Rayane », schéma des trois structures de marché, exemple hypothétique et nouveaux liens intégrés. Durée de lecture estimée à 6 minutes sur l’article et la carte du blog.
 - Texte, deux visuels pédagogiques, liens, métadonnées et sitemap vérifiés en local sur quatre largeurs d’écran. Les deux versions sont dans le [registre](REGISTRE_VERSIONS_KILLEURUSD.md).
 - Avant publication, valider la cohérence des explications avec la méthode enseignée, le portrait et le bandeau de cohorte. Ajouter les liens vers l’analyse technique, le guide débutant et le plan de trading PDF après création et validation de ces ressources.
+
+### 2026-12-06 — Article Gestion du risque FR
+
+- Version B d’après le ZIP fourni. Texte, trois tableaux, trois schémas SVG, calculateur Forex et simulateur de drawdown intégrés. Date du 20 juin 2026 et signature Rayane. Titre, résumé et durée de 11 minutes synchronisés sur la carte du blog.
+- Vérification locale des formules, des résultats des dix pertes et des huit seuils de drawdown, du calculateur (exemple, arrondi inférieur, valeurs invalides, devise, volume sous le minimum), des liens et du rendu à quatre largeurs. Les deux versions sont dans le [registre](REGISTRE_VERSIONS_KILLEURUSD.md).
+- Avant publication, valider les explications et illustrations avec la méthode enseignée, le portrait et les disponibilités de la cohorte. Ajouter les liens vers les futurs guides et outils une fois les destinations disponibles.

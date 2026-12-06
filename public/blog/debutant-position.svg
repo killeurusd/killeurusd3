@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="system-ui, sans-serif">
+  <rect width="640" height="380" fill="#0B0B0D"/>
+  <g fill="#111114" stroke="#4C4123" stroke-width="2">
+    <rect x="144" y="24" width="352" height="103" rx="8"/>
+    <rect x="21" y="204" width="286" height="145" rx="8"/>
+    <rect x="333" y="204" width="286" height="145" rx="8"/>
+  </g>
+  <g fill="none" stroke="#C9A227" stroke-width="2.5">
+    <path d="M320 127V164H164V191M320 164H476V191"/>
+    <path d="M157 183L164 191L171 183M469 183L476 191L483 183"/>
+  </g>
+  <g text-anchor="middle" fill="#F4F4F5">
+    <text x="320" y="65" font-size="27" font-weight="700">10 unités à 100 €</text>
+    <text x="320" y="101" font-size="24">Valeur initiale : 1 000 €</text>
+    <text x="164" y="241" font-size="23" font-weight="700">Scénario favorable</text>
+    <text x="476" y="241" font-size="23" font-weight="700">Scénario défavorable</text>
+    <text x="164" y="279" font-size="23">105 € · Valeur 1 050 €</text>
+    <text x="476" y="279" font-size="23">95 € · Valeur 950 €</text>
+    <text x="164" y="321" font-size="24" font-weight="700" fill="#E2BD50">Gain brut : 50 €</text>
+    <text x="476" y="321" font-size="24" font-weight="700" fill="#F38C85">Perte brute : 50 €</text>
+  </g>
+</svg>

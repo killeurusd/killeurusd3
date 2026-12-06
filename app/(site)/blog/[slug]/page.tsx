@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "article",
       title: article.title,
       description: article.excerpt,
-      publishedTime: article.date,
+      publishedTime: article.date || undefined,
       ...(author && article.cover && { images: [article.cover] }),
     },
   };
@@ -43,7 +43,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     "@type": "BlogPosting",
     headline: article.title,
     description: article.excerpt,
-    datePublished: article.date,
+    datePublished: article.date || undefined,
     ...(article.author ? {
       articleSection: article.category,
       inLanguage: "fr",

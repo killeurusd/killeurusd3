@@ -129,7 +129,7 @@ export default function Blog({ articles }: { articles: Article[] }) {
                     <p>{article.excerpt}</p>
                   </div>
                   <div className="mt-auto flex flex-wrap justify-between items-center gap-2 text-zinc-400 text-xs font-medium border-t border-zinc-800/50 pt-4">
-                    <time dateTime={article.date || undefined}>{article.dateLabel}</time>
+                    {article.dateLabel && <time dateTime={article.date || undefined}>{article.dateLabel}</time>}
                     <span className="flex items-center uppercase tracking-wider font-bold group-hover:text-white transition-colors">
                       {article.linkLabel ?? "Lire l’article"} <ChevronRight aria-hidden className="w-4 h-4 ml-1 shrink-0" />
                     </span>

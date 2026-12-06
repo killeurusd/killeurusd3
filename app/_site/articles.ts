@@ -2,6 +2,7 @@ import { priceActionArticle } from "./price-action-article";
 import { riskManagementArticle } from "./risk-management-article";
 import { routineArticle } from "./routine-article";
 import { tradingPsychologyArticle } from "./trading-psychology-article";
+import { beginnerTradingGuide } from "./beginner-trading-guide";
 
 // Source unique des articles de blog : alimente la liste (/blog), les pages
 // d'article (/blog/[slug]), le sitemap et le JSON-LD BlogPosting (SEO/GEO).
@@ -9,7 +10,7 @@ import { tradingPsychologyArticle } from "./trading-psychology-article";
 export type Block =
   | { t: "lead"; text: string }
   | { t: "p"; text: string }
-  | { t: "h2"; text: string }
+  | { t: "h2"; text: string; id?: string }
   | { t: "h3"; text: string }
   | { t: "list"; items: string[] }
   | { t: "links"; items: ArticleLink[] }
@@ -20,6 +21,10 @@ export type Block =
   | { t: "checklist"; groups: { title: string; items: string[] }[] }
   | { t: "assessment"; groups: { title: string; items: string[]; reflection: string }[] }
   | { t: "comparison"; columns: { title: string; items: string[] }[] }
+  | { t: "toc"; items: ArticleLink[] }
+  | { t: "guideCards"; label: string; items: { title: string; href?: string }[] }
+  | { t: "learningPlan"; weeks: { title: string; items: string[] }[] }
+  | { t: "download"; link: ArticleLink; paragraphs: string[]; items: string[] }
   | { t: "faq"; items: { q: string; a: string }[]; idPrefix?: string }
   | { t: "quote"; text: string }
   // Image / graphique au milieu de l'article (src = chemin dans /public ou URL).
@@ -40,12 +45,14 @@ export type Article = {
   cover?: string; // image de couverture (chemin /public ou URL)
   blocks: Block[];
   author?: { name: string; href: string };
-  cta?: { title: string; paragraphs: (string | { items: string[] })[]; links: ArticleLink[]; back: ArticleLink };
+  cta?: { title: string; paragraphs: (string | { items: string[] })[]; links: ArticleLink[]; back?: ArticleLink };
+  afterCta?: Block[];
 };
 
 export const AUTHOR = 'RAYANE "RAYSS"';
 
 export const articles: Article[] = [
+  beginnerTradingGuide,
   riskManagementArticle,
   tradingPsychologyArticle,
   priceActionArticle,

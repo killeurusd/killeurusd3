@@ -267,3 +267,10 @@ Quand la vente en ligne sera retenue, définir le parcours d’achat et de livra
 - Nouvelle page B avec le texte du ZIP, sommaire de dix ancres, deux tableaux, visuels, dix FAQ et carte Blog de 16 minutes. Le parcours local compte vingt objectifs. Les deux dernières actions de la quatrième semaine partagent une case pour respecter les cinq objectifs par semaine. Les actions restent détaillées dans le texte.
 - PDF gratuit A4 de douze pages et six liens cliquables, téléchargé en local sur ordinateur et mobile. Navigation, copie du bilan, progression, réinitialisation, rendu et sitemap vérifiés. [Registre](REGISTRE_VERSIONS_KILLEURUSD.md)
 - Avant publication, valider l’attribution à Rayane et le contenu du guide, puis renseigner la date réelle. Ajouter les liens contextuels entrants sur les pages existantes après publication et les liens vers les pages 15 à 18 après leur création.
+
+### 2026-12-06 — Guide Apprendre le Forex FR
+
+- Nouvelle page B avec le texte du ZIP, sommaire de treize ancres, cinq tableaux, cinq schémas, deux calculateurs locaux et dix FAQ. Carte Blog de 16 minutes. La frise des sessions indique leur succession, sans horaires fixes.
+- Métadonnées, canonical, sitemap et liens vers les ressources existantes vérifiés en local. Références externes contrôlées auprès de l’AMF, de REGAFI et de CME Group. [Registre](REGISTRE_VERSIONS_KILLEURUSD.md)
+- Calculs de pips et de spread, devises de cotation, saisies invalides, réinitialisation et absence de transmission des saisies vérifiés dans le navigateur. Les treize ancres et le rendu sur quatre largeurs ont été testés.
+- Avant publication, valider le contenu et l’attribution à Rayane et renseigner la date réelle. Ajouter les liens contextuels depuis les pages existantes après publication et les liens vers les pages 16 à 18 après création des destinations.

@@ -13,6 +13,7 @@ import RoutineChecklist from "../RoutineChecklist";
 import PsychologyAssessment from "../PsychologyAssessment";
 import LearningPlan from "../LearningPlan";
 import { ForexPipCalculator, ForexSpreadCalculator } from "../ForexCalculators";
+import { CandleSimulator, TechnicalAnalysisQuiz } from "../TechnicalAnalysisTools";
 
 const calculators = {
   position: PositionSizeCalculator,
@@ -156,6 +157,22 @@ function ArticleBlocks({ blocks }: { blocks: Block[] }) {
       </div>
     );
     if (b.t === "learningPlan") return <LearningPlan key={i} weeks={b.weeks} />;
+    if (b.t === "technicalExercise") {
+      return b.kind === "candle" ? <CandleSimulator key={i} /> : <TechnicalAnalysisQuiz key={i} />;
+    }
+    if (b.t === "gallery") return (
+      <div key={i} role="group" aria-label={b.label} className="my-8 grid gap-4 sm:grid-cols-2">
+        {b.items.map(({ src, title, caption }) => (
+          <figure key={src} className="overflow-hidden rounded-sm border border-zinc-800 bg-[#111114]">
+            <img src={src} width={320} height={180} alt="" loading="lazy" className="h-auto w-full" />
+            <figcaption className="space-y-1 px-4 pb-4 text-sm">
+              <p className="font-bold text-white">{title}</p>
+              <p className="text-zinc-400">{caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    );
     if (b.t === "download") return (
       <section key={i} className="my-10 rounded-sm border border-[#C9A227]/40 bg-[#111114] p-4 text-base sm:p-6">
         <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#C9A227]">Ressource gratuite</p>

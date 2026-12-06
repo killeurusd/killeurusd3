@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="320" height="180" fill="#0B0B0D" opacity="1"/>
+<path d="M13 105H306" fill="none" stroke="#E2BD50" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M14 139 L52 102 L82 62 L112 104 L156 32 L198 102 L236 62 L270 104 L305 109" fill="none" stroke="#D4D4D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="252" y="166" text-anchor="middle" fill="#E2BD50" font-size="16">Ligne de cou</text>
+</svg>

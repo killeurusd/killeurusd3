@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="320" height="180" fill="#0B0B0D" opacity="1"/>
+<rect x="10" y="78" width="300" height="18" fill="#E2BD50" opacity="0.18"/>
+<path d="M10 87H310" fill="none" stroke="#E2BD50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M18 145 L55 88 L81 127 L111 86 L145 115 L168 57 L195 40 L221 87 L258 55 L299 27" fill="none" stroke="#75D6A5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="74" text-anchor="middle" fill="#F4F4F5" font-size="17">Résistance</text>
+<text x="225" y="113" text-anchor="middle" fill="#F4F4F5" font-size="17">Retour en zone</text>
+</svg>

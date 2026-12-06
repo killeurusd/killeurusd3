@@ -6,6 +6,7 @@ import { routineArticle } from "./routine-article";
 import { tradingPsychologyArticle } from "./trading-psychology-article";
 import { beginnerTradingGuide } from "./beginner-trading-guide";
 import { beginnerForexGuide } from "./beginner-forex-guide";
+import { technicalAnalysisGuide } from "./technical-analysis-guide";
 
 // Source des articles : Google Sheets (via le web app Apps Script) si branché,
 // sinon repli sur les articles intégrés (le site fonctionne sans config).
@@ -18,7 +19,7 @@ type Lang = "fr" | "en";
 const revisedFrenchArticles = new Map(
   [priceActionArticle, riskManagementArticle, routineArticle, tradingPsychologyArticle].map((article) => [article.slug, article]),
 );
-const localGuides = [beginnerTradingGuide, beginnerForexGuide];
+const localGuides = [beginnerTradingGuide, beginnerForexGuide, technicalAnalysisGuide];
 const localGuideSlugs = new Set(localGuides.map(({ slug }) => slug));
 
 // Convertit le corps (texte/Markdown léger) en blocs rendus par <Article>.

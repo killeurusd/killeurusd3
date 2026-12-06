@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="320" height="180" fill="#0B0B0D" opacity="1"/>
+<rect x="10" y="66" width="300" height="18" fill="#E2BD50" opacity="0.18"/>
+<path d="M10 75H310" fill="none" stroke="#E2BD50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M18 141 L55 75 L82 116 L121 75 L152 111 L185 40 L215 93 L251 125 L298 145" fill="none" stroke="#F38C85" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="202" y="25" text-anchor="middle" fill="#F4F4F5" font-size="17">Dépassement</text>
+<text x="217" y="166" text-anchor="middle" fill="#F4F4F5" font-size="17">Retour sous la zone</text>
+</svg>

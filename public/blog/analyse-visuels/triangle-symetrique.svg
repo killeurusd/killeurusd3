@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="320" height="180" fill="#0B0B0D" opacity="1"/>
+<path d="M13 39L307 90" fill="none" stroke="#E2BD50" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M13 147L307 90" fill="none" stroke="#E2BD50" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M17 140 L49 47 L101 122 L151 64 L197 106 L241 79 L277 94" fill="none" stroke="#D4D4D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

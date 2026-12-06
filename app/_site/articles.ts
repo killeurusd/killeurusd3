@@ -4,6 +4,7 @@ import { routineArticle } from "./routine-article";
 import { tradingPsychologyArticle } from "./trading-psychology-article";
 import { beginnerTradingGuide } from "./beginner-trading-guide";
 import { beginnerForexGuide } from "./beginner-forex-guide";
+import { technicalAnalysisGuide } from "./technical-analysis-guide";
 
 // Source unique des articles de blog : alimente la liste (/blog), les pages
 // d'article (/blog/[slug]), le sitemap et le JSON-LD BlogPosting (SEO/GEO).
@@ -24,6 +25,8 @@ export type Block =
   | { t: "comparison"; columns: { title: string; items: string[] }[] }
   | { t: "toc"; items: ArticleLink[] }
   | { t: "guideCards"; label: string; items: { title: string; href?: string }[] }
+  | { t: "gallery"; label: string; items: { src: string; title: string; caption: string }[] }
+  | { t: "technicalExercise"; kind: "candle" | "quiz" }
   | { t: "learningPlan"; weeks: { title: string; items: string[] }[] }
   | { t: "download"; link: ArticleLink; paragraphs: string[]; items: string[] }
   | { t: "faq"; items: { q: string; a: string }[]; idPrefix?: string }
@@ -56,6 +59,7 @@ export const AUTHOR = 'RAYANE "RAYSS"';
 export const articles: Article[] = [
   beginnerTradingGuide,
   beginnerForexGuide,
+  technicalAnalysisGuide,
   riskManagementArticle,
   tradingPsychologyArticle,
   priceActionArticle,

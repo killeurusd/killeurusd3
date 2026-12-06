@@ -20,9 +20,6 @@ const cardCopy: Partial<Record<string, { title?: string; intro?: string; excerpt
     linkLabel: "Comprendre la gestion du risque en trading",
   },
   [PSYCHOLOGY]: {
-    title: "Psychologie du trading : pourquoi tant de traders échouent",
-    intro: "Connaître une stratégie ne suffit pas toujours à savoir l'exécuter.",
-    excerpt: "FOMO, overtrading, revenge trading : découvre les comportements qui peuvent compromettre tes décisions et les principes d'une exécution disciplinée.",
     linkLabel: "Comprendre la psychologie du trading",
   },
   [PRICE_ACTION]: {

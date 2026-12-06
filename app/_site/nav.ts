@@ -22,7 +22,8 @@ export const ARTICLE_SLUG = "pourquoi-90-pourcent-des-traders-echouent";
 export const PRICE_ACTION_PATH = "/blog/mecanique-price-action-institutionnel";
 export const RISK_MANAGEMENT_PATH = "/blog/gestion-du-risque-la-variable-que-tu-controles";
 export const ROUTINE_PATH = "/blog/routine-execution-impermeable";
-export const refreshedContentPaths = ["/vision", "/blog", "/contact", PRICE_ACTION_PATH, RISK_MANAGEMENT_PATH, ROUTINE_PATH];
+export const PSYCHOLOGY_PATH = `/blog/${ARTICLE_SLUG}`;
+export const refreshedContentPaths = ["/vision", "/blog", "/contact", PRICE_ACTION_PATH, RISK_MANAGEMENT_PATH, ROUTINE_PATH, PSYCHOLOGY_PATH];
 
 export const navLinks: { name: string; href: string }[] = [
   { name: "Le Programme", href: PATHS.home },

@@ -10,6 +10,7 @@ import { AUTHOR, type Article as ArticleType } from "../articles";
 import { DrawdownCalculator, PositionSizeCalculator } from "../RiskCalculators";
 import FaqAccordion from "../FaqAccordion";
 import RoutineChecklist from "../RoutineChecklist";
+import PsychologyAssessment from "../PsychologyAssessment";
 
 export default function Article({ article }: { article: ArticleType }) {
   const navigate = useGo();
@@ -97,7 +98,23 @@ export default function Article({ article }: { article: ArticleType }) {
               </ol>
             );
             if (b.t === "checklist") return <RoutineChecklist key={i} groups={b.groups} />;
-            if (b.t === "faq") return <FaqAccordion key={i} items={b.items} idPrefix="routine-faq" />;
+            if (b.t === "assessment") return <PsychologyAssessment key={i} groups={b.groups} />;
+            if (b.t === "comparison") return (
+              <figure key={i} className="my-8">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {b.columns.map(({ title, items }) => (
+                    <section key={title} className="rounded-sm border border-zinc-800 bg-[#111114] p-4 sm:p-5">
+                      <h3 className="mb-3 text-lg font-bold text-white">{title}</h3>
+                      <ol className="list-decimal space-y-1 pl-5 text-base marker:text-[#C9A227]">
+                        {items.map((item) => <li key={item}>{item}</li>)}
+                      </ol>
+                    </section>
+                  ))}
+                </div>
+                <figcaption className="mt-3 text-center text-sm text-zinc-400">Comparaison pédagogique de deux modes d’exécution, sans garantie de résultat financier.</figcaption>
+              </figure>
+            );
+            if (b.t === "faq") return <FaqAccordion key={i} items={b.items} idPrefix={b.idPrefix ?? "routine-faq"} />;
             if (b.t === "quote") return (
               <div key={i} className="bg-[#111114] border-l-4 border-[#7A0F0F] p-6 my-10">
                 <p className="font-bold text-white m-0">&quot;{b.text}&quot;</p>

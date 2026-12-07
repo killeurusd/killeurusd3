@@ -84,7 +84,7 @@ export default async function ArticleEn({ params }: { params: Promise<{ slug: st
           <div className="mt-16 bg-gradient-to-br from-[#0B0B0D] to-[#111114] border border-zinc-800 p-8 rounded-sm text-center">
             <h3 className="text-xl font-bold text-white mb-4">Ready to impose your rigor on the market?</h3>
             <p className="text-zinc-400 text-sm mb-6 max-w-md mx-auto">Join the KILLEURUSD ecosystem and deploy asymmetric management of your portfolio.</p>
-            <Btn href="/en/checkout">Join the program</Btn>
+            <Btn href="/en#contact">Request a call</Btn>
           </div>
         </div>
       </div>

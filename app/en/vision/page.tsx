@@ -37,7 +37,7 @@ export default function VisionEn() {
             <p className="mt-4">The approach is demanding. It requires self-questioning, work, and resilience in the face of capital loss. But for anyone determined to build solid profitability, it's the only serious path.</p>
             <div className="mt-16 pt-8 border-t border-zinc-800">
               <p className="text-white font-bold mb-8">If you're set on meeting this standard and dropping the illusions, you're in the right place.</p>
-              <Btn href="/en/checkout">Secure my spot</Btn>
+              <Btn href="/en#contact">Request a call</Btn>
             </div>
           </div>
         </div>

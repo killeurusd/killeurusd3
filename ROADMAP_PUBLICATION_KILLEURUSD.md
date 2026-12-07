@@ -13,12 +13,12 @@ Présenter une offre de coaching claire, précise et crédible, et rendre ses pa
 | Élément | État | Preuve / décision |
 |---|---|---|
 | Domaine public | Maintenance active | `proxy.ts` et `vercel.json` renvoient vers `public/maintenance.html`. |
-| Code complet | Disponible localement | Les pages, formulaires, blog, checkout et API sont toujours présents. |
+| Code complet | Disponible localement | Les pages de contenu, les formulaires, le blog et les API sont disponibles. |
 | Données légales factuelles | Intégrées localement | FR/EN : RAYSS RESEARCH LLC, adresse, Vercel et `killeurusd@gmail.com`. |
 | Validation juridique | À faire | Relire les pages légales pour le coaching présenté et la collecte de données liée à la prise de rendez-vous. |
 | Copywriting et SEO/GEO | Priorité numéro un | Première recherche et brouillon d’accueil disponibles. Réécriture complète à faire. |
 | Photos et visuels | À sélectionner | Portrait du fondateur, graphiques annotés et illustrations utiles. |
-| Rendez-vous téléphonique | Action du lancement | Destination à définir et parcours à intégrer après la réécriture. |
+| Demande de rendez-vous téléphonique | Intégrée en version B | « Rejoindre » ouvre le formulaire de coaching existant en français et en anglais. Le créneau est convenu après réception. |
 | Paiement en ligne | Reporté | Stripe et le checkout relèvent d’une évolution après le lancement. |
 | Cohorte | À confirmer si affichée | Le code local indique « 1er décembre », 5 places. |
 | Analytics | À configurer | Dépend de `NEXT_PUBLIC_GA_ID` et du consentement. |
@@ -94,14 +94,13 @@ Répartition validée le 25 novembre 2026 pour le site francophone. L’ordre 1 
 
 **Critère de sortie.** Les pages légales FR/EN correspondent au parcours public et aux outils du lancement.
 
-### Phase 4 — Prise de rendez-vous téléphonique
+### Phase 4 — Demande de rendez-vous téléphonique
 
-- [ ] Choisir la destination de réservation de l’appel de coaching et vérifier les créneaux disponibles.
-- [ ] Remplacer les boutons d’achat ou d’inscription du parcours FR et EN par la prise de rendez-vous une fois le message de l’offre validé.
-- [ ] Rediriger les anciennes routes de checkout vers le parcours de rendez-vous et désactiver les anciennes pages de confirmation de paiement pour la version de lancement.
-- [ ] Vérifier la réservation, la date, l’heure et les instructions d’appel en FR et EN.
+- [x] Faire pointer « Rejoindre » et les anciens boutons d’achat vers le formulaire de demande d’appel en français et en anglais.
+- [x] Retirer les écrans de paiement et de confirmation. Rediriger leurs anciennes URL vers les formulaires.
+- [ ] Vérifier la réception des demandes FR et EN et le processus de rappel pour convenir d’un créneau.
 
-**Critère de sortie.** L’appel de coaching peut être réservé et confirmé depuis les deux versions du site.
+**Critère de sortie.** Une demande d’appel est enregistrée depuis chaque langue. L’équipe peut recontacter la personne pour convenir d’un créneau.
 
 ### Phase 5 — Intégrations et qualité technique
 
@@ -117,7 +116,7 @@ Répartition validée le 25 novembre 2026 pour le site francophone. L’ordre 1 
 ### Phase 6 — Preview de release
 
 - [ ] Créer une préproduction sans les règles de routage de maintenance dans `proxy.ts` et `vercel.json`.
-- [ ] Tester sur cette préproduction le parcours accueil → bouton de rendez-vous → choix d’un créneau → confirmation de l’appel, en FR et EN et sur mobile.
+- [ ] Tester sur cette préproduction le parcours accueil → « Rejoindre » → formulaire → confirmation de la demande, en FR et EN et sur mobile.
 - [ ] Tester séparément les formulaires conservés et leurs confirmations.
 - [ ] Vérifier les titres, les descriptions, les canonicals, les alternances FR/EN, les données structurées et les réponses de `robots.txt` et du sitemap. Confirmer les conditions d’indexation de la version publique.
 - [ ] Confirmer qu’aucun secret, placeholder, URL de test ou donnée erronée n’est visible.
@@ -281,3 +280,9 @@ Quand la vente en ligne sera retenue, définir le parcours d’achat et de livra
 - Nouvelle page B avec le texte du ZIP, sommaire de seize ancres, cinq tableaux, 23 schémas répartis en huit ensembles, simulateur de chandeliers OHLC, quiz et dix FAQ. Carte ajoutée au blog. [Registre](REGISTRE_VERSIONS_KILLEURUSD.md)
 - Vérification locale du rendu à quatre largeurs, du sommaire, de la FAQ au clavier, des schémas et des dix destinations internes disponibles. La nouvelle URL figure dans le sitemap de B et renvoie une 404 dans la version A.
 - Avant publication, valider le contenu, l’attribution à Rayane et les huit questions et réponses rédigées à partir des thèmes du ZIP. Renseigner la date réelle. Ajouter les liens vers le journal et le plan de trading PDF quand ils seront disponibles, puis les liens contextuels entrants après publication.
+
+### 2026-12-07 — Demande d’appel au lancement
+
+- « Rejoindre » ouvre le formulaire de coaching sur `/contact#formulaire` en français et `/en#contact` en anglais. L’équipe propose un créneau après réception de la demande.
+- Les anciennes URL de paiement et de confirmation redirigent temporairement vers le formulaire correspondant. Stripe reste prévu après le lancement.
+- Sur l’aperçu local, clics et envois simulés vérifiés en français et en anglais à 390 et 1440 px, ainsi que les quatre redirections. La réception réelle reste à vérifier.

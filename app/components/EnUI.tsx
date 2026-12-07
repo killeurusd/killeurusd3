@@ -50,7 +50,7 @@ export function EnShell({ children }: { children: React.ReactNode }) {
               <a key={l.name} href={l.href} className="text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">{l.name}</a>
             ))}
             <a href="/" aria-label="Version française" className="text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">FR</a>
-            <Btn href="/en/checkout" className="ml-4 !py-2.5 !px-6 !text-xs">Join</Btn>
+            <Btn href="/en#contact" className="ml-4 !py-2.5 !px-6 !text-xs">Join</Btn>
           </nav>
           <button
             type="button"
@@ -69,7 +69,7 @@ export function EnShell({ children }: { children: React.ReactNode }) {
             ))}
             <a href="/" onClick={() => setOpen(false)} className="text-left text-lg font-bold text-white uppercase tracking-wider hover:text-[#C9A227]">Français</a>
             <div className="pt-4 border-t border-zinc-900">
-              <Btn href="/en/checkout" className="w-full">Join the program</Btn>
+              <Btn href="/en#contact" className="w-full">Join the program</Btn>
             </div>
           </div>
         )}

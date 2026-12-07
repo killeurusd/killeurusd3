@@ -39,7 +39,7 @@ export default function Header() {
           ))}
           <Link href="/en" aria-label="English version" className="text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">EN</Link>
           <Link
-            href={PATHS.checkout}
+            href={PATHS.coaching}
             className="ml-4 inline-flex items-center justify-center font-bold uppercase tracking-wider transition-all duration-300 rounded-sm bg-[#7A0F0F] hover:bg-[#5A0A0A] text-white py-2.5 px-6 text-xs shadow-[0_4px_14px_0_rgba(122,15,15,0.39)] hover:-translate-y-0.5"
           >
             Rejoindre
@@ -73,7 +73,7 @@ export default function Header() {
           ))}
           <div className="pt-4 border-t border-zinc-900">
             <Link
-              href={PATHS.checkout}
+              href={PATHS.coaching}
               onClick={() => setIsMobileMenuOpen(false)}
               className="w-full inline-flex items-center justify-center font-bold uppercase tracking-wider transition-all duration-300 rounded-sm bg-[#7A0F0F] hover:bg-[#5A0A0A] text-white px-8 py-4 text-sm"
             >

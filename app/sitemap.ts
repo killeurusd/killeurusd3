@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const [frArts, enArts] = await Promise.all([getArticles("fr"), getArticles("en")]);
 
-  // Pages indexables (on exclut checkout / merci / acces-anciens, en noindex).
+  // Pages indexables (hors accès anciens élèves).
   const fr = ["", "/vision", "/blog", "/contact", "/cgv", "/mentions-legales", "/confidentialite"];
   const frArticles = frArts.map((a) => `/blog/${a.slug}`);
   const en = ["/en", "/en/vision", "/en/blog", "/en/terms", "/en/legal", "/en/privacy"];

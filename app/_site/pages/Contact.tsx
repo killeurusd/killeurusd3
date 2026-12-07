@@ -87,11 +87,11 @@ export default function Contact() {
         </div>
       </section>
 
-      <section aria-labelledby="contact-form-heading">
-        <h2 id="contact-form-heading" className="text-2xl text-white font-bold mb-4">Fais-nous part de ta situation.</h2>
+      <section id="formulaire" aria-labelledby="contact-form-heading" className="scroll-mt-24">
+        <h2 id="contact-form-heading" className="text-2xl text-white font-bold mb-4">Demander un appel de coaching</h2>
         <div className="text-zinc-400 text-sm space-y-2 mb-6">
-          <p>Chaque trader possède un parcours, des objectifs et des difficultés différentes.</p>
-          <p>Quelques précisions nous permettent de mieux comprendre ta situation et de personnaliser notre réponse.</p>
+          <p>Parle-nous de ton parcours et de ce que tu aimerais travailler en coaching.</p>
+          <p>Nous te recontacterons pour convenir d’un créneau.</p>
         </div>
         <p role="status" className="sr-only">
           {status === "sending" ? "Envoi en cours." : status === "sent" ? "Demande reçue." : ""}
@@ -107,6 +107,7 @@ export default function Contact() {
         ) : (
           <form
             className="space-y-6 text-left bg-[#0B0B0D] border border-zinc-800 p-6 sm:p-8 md:p-10 rounded-sm"
+            method="post"
             onSubmit={handleSubmit}
           >
             <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />

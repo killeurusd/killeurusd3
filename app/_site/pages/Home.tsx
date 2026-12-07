@@ -381,64 +381,17 @@ export default function Home() {
             </div>
           </div>
 
-          {/* SECTION ONBOARDING */}
-          <div className="bg-[#0B0B0D] border border-[#C9A227]/20 p-8 md:p-12 rounded-sm mt-12 shadow-[0_0_40px_rgba(201,162,39,0.03)]">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 text-center">Comment se passe ton inscription ?</h3>
-            <p className="text-center text-zinc-400 max-w-2xl mx-auto mb-12">
-              Tout est mis en place pour que tu puisses démarrer rapidement, être accompagné dès le départ et savoir exactement par où commencer.
-            </p>
-
-            <div data-reveal-stagger className="grid md:grid-cols-4 gap-6">
-              <div className="card-rise bg-[#111114] border border-zinc-800 p-6 rounded-sm relative hover:border-[#C9A227]/40">
-                <div className="w-8 h-8 bg-zinc-900 border border-zinc-700 rounded-full flex items-center justify-center mb-6">
-                  <span className="text-white text-sm font-black">01</span>
-                </div>
-                <h4 className="text-base font-bold text-white mb-3">Validation de ton inscription</h4>
-                <p className="text-sm text-zinc-400 leading-relaxed">Dès que ton paiement est validé, tu accèdes immédiatement aux modules de formation ainsi qu&apos;aux outils inclus dans le programme.</p>
-              </div>
-
-              <div className="card-rise bg-[#111114] border border-zinc-800 p-6 rounded-sm relative hover:border-[#C9A227]/40">
-                <div className="w-8 h-8 bg-zinc-900 border border-zinc-700 rounded-full flex items-center justify-center mb-6">
-                  <span className="text-white text-sm font-black">02</span>
-                </div>
-                <h4 className="text-base font-bold text-white mb-3">Planification de ta première séance</h4>
-                <p className="text-sm text-zinc-400 leading-relaxed">Tu peux réserver directement ta première heure de coaching trading individuel pour lancer ton accompagnement dans les meilleures conditions.</p>
-              </div>
-
-              <div className="card-rise bg-[#111114] border border-zinc-800 p-6 rounded-sm relative hover:border-[#C9A227]/40">
-                <div className="w-8 h-8 bg-zinc-900 border border-zinc-700 rounded-full flex items-center justify-center mb-6">
-                  <span className="text-white text-sm font-black">03</span>
-                </div>
-                <h4 className="text-base font-bold text-white mb-3">Accès aux groupes privés</h4>
-                <p className="text-sm text-zinc-400 leading-relaxed">Sous 24 heures maximum, tu reçois tes accès aux différents groupes privés de la communauté pour suivre les analyses, les prises de position et la dynamique du programme.</p>
-              </div>
-
-              <div className="card-rise bg-[#111114] border border-zinc-800 p-6 rounded-sm relative hover:border-[#C9A227]/40">
-                <div className="w-8 h-8 bg-zinc-900 border border-zinc-700 rounded-full flex items-center justify-center mb-6">
-                  <span className="text-white text-sm font-black">04</span>
-                </div>
-                <h4 className="text-base font-bold text-white mb-3">Intégration puis suivi personnalisé</h4>
-                <p className="text-sm text-zinc-400 leading-relaxed">La première séance sert à faire le point sur ton niveau, t&apos;expliquer le fonctionnement du programme et poser les bases de ton suivi.</p>
-              <p className="text-sm text-zinc-400 leading-relaxed mt-3">Les séances suivantes sont consacrées à la correction, à la pratique et à ta progression.</p>
-              </div>
-            </div>
-          </div>
-
-          {/* PRICE BLOCK */}
+          {/* DEMANDE D’APPEL */}
           <div className="mt-16 bg-[#111114] border border-zinc-800 p-8 md:p-12 text-center rounded-sm max-w-3xl mx-auto shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#7A0F0F] blur-[100px] opacity-20"></div>
             <h3 className="text-3xl font-extrabold text-white mb-2">Ce que tu rejoins vraiment.</h3>
             <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">Tu n&apos;investis donc pas dans de simples modules. Tu rejoins une méthode, un suivi et un environnement de travail conçus pour faire évoluer ton trading dans le réel.</p>
             <div className="text-6xl font-black text-white mb-4"><CountUp end={997} suffix=" $" /></div>
             <div className="text-zinc-400 text-sm mb-8 font-medium">Paiement unique. Accès à vie à la plateforme de formation, selon les conditions prévues dans nos CGV.<br />Inclus : l&apos;accompagnement privé (1h/semaine) pendant 3 mois.</div>
-            <LinkButton href="/checkout" className="w-full sm:w-auto px-16 py-5 text-lg">
-              Accéder au programme
+            <LinkButton href="/contact#formulaire" className="w-full sm:w-auto px-16 py-5 text-lg">
+              Demander un appel
             </LinkButton>
-            <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 mt-8 text-xs text-zinc-300 font-medium">
-              <span className="flex items-center"><ShieldCheck className="w-4 h-4 text-[#C9A227] mr-2" /> Paiement sécurisé par Stripe</span>
-              <span className="flex items-center"><CheckCircle2 className="w-4 h-4 text-[#C9A227] mr-2" /> Droit de rétractation de 14 jours pour les consommateurs</span>
-              <span className="flex items-center"><CheckCircle2 className="w-4 h-4 text-[#C9A227] mr-2" /> Sans abonnement caché</span>
-            </div>
+            <p className="text-sm text-zinc-400 mt-6">Remplis le formulaire et nous te recontacterons pour convenir d’un appel.</p>
             <p className="text-xs text-zinc-400 mt-6 max-w-lg mx-auto">
               <strong className="text-white">Prochaine cohorte : {COHORT.seats} places.</strong><br />Un effectif réduit pour garantir un véritable suivi en petit comité.
             </p>
@@ -645,8 +598,8 @@ export default function Home() {
             Si tu es résolu à cesser l&apos;improvisation, à comprendre la dynamique institutionnelle et à adopter un cadre de progression strict, ta place est ici.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-6">
-            <LinkButton href="/checkout" variant="primary" className="text-lg px-12 py-5">
-              Accéder au programme
+            <LinkButton href="/contact#formulaire" variant="primary" className="text-lg px-12 py-5">
+              Demander un appel
             </LinkButton>
             <LinkButton href="/contact" variant="outline" className="text-lg px-12 py-5 border-zinc-700">
               Contacter l'équipe

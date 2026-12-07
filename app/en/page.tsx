@@ -36,21 +36,35 @@ const SectionHeading = ({ subtitle, title, align = "center" }: any) => (
 
 export default function EnHome() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [sent, setSent] = useState(false);
+  const [contactStatus, setContactStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [leadSent, setLeadSent] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  async function postForm(e: any, formType: string) {
+  async function postForm(e: React.FormEvent<HTMLFormElement>, formType: string) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     try {
-      await fetch("/api/submit", {
+      return await fetch("/api/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ formType, page: "/en", lang: "en", ...getAttribution(), ...data }),
       });
-    } catch {}
+    } catch {
+      return null;
+    }
   }
+
+  async function submitContact(e: React.FormEvent<HTMLFormElement>) {
+    setContactStatus("sending");
+    try {
+      const response = await postForm(e, "contact");
+      const result = await response?.json();
+      setContactStatus(response?.ok && result?.ok === true && result.stored === true ? "sent" : "error");
+    } catch {
+      setContactStatus("error");
+    }
+  }
+
   const fld = "w-full bg-[#111114] border border-zinc-800 text-white px-4 py-3 focus:outline-none focus:border-[#7A0F0F] transition-colors rounded-sm";
   const lbl = "block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2";
 
@@ -103,7 +117,7 @@ export default function EnHome() {
             <a href="/en/blog" className="text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">Blog</a>
             <a href="#contact" className="text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">Contact</a>
             <a href="/" aria-label="Version française" className="text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">FR</a>
-            <Button href="#program" className="ml-4 !py-2.5 !px-6 !text-xs">Join</Button>
+            <Button href="#contact" className="ml-4 !py-2.5 !px-6 !text-xs">Join</Button>
           </nav>
           <button
             type="button"
@@ -128,7 +142,7 @@ export default function EnHome() {
               <a key={l.label} href={l.href} onClick={() => setMobileOpen(false)} className="text-left text-lg font-bold text-white uppercase tracking-wider hover:text-[#C9A227]">{l.label}</a>
             ))}
             <div className="pt-4 border-t border-zinc-900">
-              <Button href="#program" className="w-full" onClick={() => setMobileOpen(false)}>Join the program</Button>
+              <Button href="#contact" className="w-full" onClick={() => setMobileOpen(false)}>Join the program</Button>
             </div>
           </div>
         )}
@@ -150,7 +164,7 @@ export default function EnHome() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <Button href="#program" variant="primary" className="group">Access the program <ArrowRight className="ml-2 w-5 h-5" /></Button>
-              <Button href="#contact" variant="secondary">Book a call</Button>
+              <Button href="#contact" variant="secondary">Request a call</Button>
             </div>
             <div className="flex flex-wrap items-center gap-6 text-sm text-zinc-400 font-medium">
               <div className="flex items-center"><CheckCircle2 className="w-4 h-4 text-[#C9A227] mr-2" /> Complete ecosystem</div>
@@ -332,7 +346,7 @@ export default function EnHome() {
             <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">You're not investing in mere modules. You join a method, ongoing support and a work environment built to grow your trading in the real world.</p>
             <div className="text-6xl font-black text-white mb-4"><CountUp end={997} prefix="$" /></div>
             <div className="text-zinc-400 text-sm mb-8 font-medium">One-time payment. Guaranteed lifetime platform access.<br />Includes: private mentoring (1h/week) for 3 months.</div>
-            <Button href="#contact" className="w-full sm:w-auto px-16 py-5 text-lg">Secure my spot</Button>
+            <Button href="#contact" className="w-full sm:w-auto px-16 py-5 text-lg">Request a call</Button>
             <p className="text-xs text-zinc-400 mt-6 max-w-lg mx-auto">Next cohort: <strong className="text-white">{COHORT.dateEn} bootcamp — {COHORT.seats} seats</strong>. A small group to guarantee genuine, hands-on support.</p>
             <p className="text-xs text-zinc-400 mt-4 max-w-lg mx-auto">⚠️ Trading carries a high risk of capital loss. This program is <strong>educational</strong> and does not constitute investment advice. Past performance does not guarantee future results.</p>
           </div>
@@ -500,41 +514,44 @@ export default function EnHome() {
       </section>
 
       {/* 11. CONTACT (qualifying) */}
-      <section id="contact" className="py-24 bg-[#111114] border-y border-zinc-900">
+      <section id="contact" className="scroll-mt-24 py-24 bg-[#111114] border-y border-zinc-900">
         <div className="max-w-3xl mx-auto px-6">
-          <SectionHeading subtitle="Get in touch" title="Tell us about you" />
+          <SectionHeading subtitle="Get in touch" title="Request a coaching call" />
           <div className="flex flex-col md:flex-row items-center justify-center gap-10 mb-12">
             <div className="flex items-center text-white"><Mail className="w-5 h-5 text-[#7A0F0F] mr-3" /><span className="font-bold">contact@killeurusd.com</span></div>
             <div className="flex items-center text-white"><MessageSquare className="w-5 h-5 text-[#7A0F0F] mr-3" /><span className="font-bold">@KILLEURUSD_Support</span></div>
           </div>
-          {sent ? (
+          <p role="status" className="sr-only">
+            {contactStatus === "sending" ? "Sending request." : contactStatus === "sent" ? "Request received." : ""}
+          </p>
+          {contactStatus === "sent" ? (
             <div className="bg-[#0B0B0D] border border-[#C9A227]/40 p-10 rounded-sm text-center">
               <CheckCircle2 className="w-12 h-12 text-[#C9A227] mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-white mb-2">Request received.</h3>
-              <p className="text-zinc-400">Thanks. We'll get back to you within 24 business hours with an answer tailored to your profile.</p>
+              <p className="text-zinc-400">Thanks. We'll get back to you to arrange a call.</p>
               <p className="text-[#C9A227] text-xs mt-4 leading-relaxed max-w-md mx-auto">📥 Our reply may land in your spam or Promotions tab. Please check those folders and add us to your trusted contacts.</p>
             </div>
           ) : (
-          <form className="space-y-6 text-left bg-[#0B0B0D] border border-zinc-800 p-8 md:p-10 rounded-sm" onSubmit={(e: any) => { setSent(true); postForm(e, "contact"); }}>
+          <form className="space-y-6 text-left bg-[#0B0B0D] border border-zinc-800 p-6 sm:p-8 md:p-10 rounded-sm" method="post" onSubmit={submitContact}>
             <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-            <p className="text-sm text-zinc-400 -mt-2">A few details help us guide you and personalize our reply.</p>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div><label className={lbl}>Full name *</label><input name="nom" type="text" required className={fld} /></div>
-              <div><label className={lbl}>Email *</label><input name="email" type="email" required className={fld} /></div>
+            <p className="text-sm text-zinc-400 -mt-2">Tell us a little about your trading so we can prepare for the call.</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div><label htmlFor="en-contact-name" className={lbl}>Full name *</label><input id="en-contact-name" name="nom" type="text" autoComplete="name" required className={fld} /></div>
+              <div><label htmlFor="en-contact-email" className={lbl}>Email *</label><input id="en-contact-email" name="email" type="email" autoComplete="email" required className={fld} /></div>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div><label className={lbl}>Phone *</label><PhoneField lang="en" variant="dark" /></div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div><label htmlFor="en-contact-phone" className={lbl}>Phone *</label><PhoneField lang="en" variant="dark" numberId="en-contact-phone" /></div>
               <div><label className={lbl}>Your current level</label><select name="niveau" className={`${fld} appearance-none`}><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div><label className={lbl}>How long have you traded?</label><select name="experience" className={`${fld} appearance-none`}><option>Never traded</option><option>Less than 1 year</option><option>1 to 3 years</option><option>More than 3 years</option></select></div>
               <div><label className={lbl}>Main objective</label><select name="objectif" className={`${fld} appearance-none`}><option>Become consistently profitable</option><option>Structure my method</option><option>Manage my emotions / discipline</option><option>Trade for a living</option></select></div>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div><label className={lbl}>Starting capital (indicative)</label><select name="capital" className={`${fld} appearance-none`}><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $20,000</option><option>Over $20,000</option></select></div>
               <div><label className={lbl}>Your main blocker today</label><select name="blocage" className={`${fld} appearance-none`}><option>No clear method</option><option>Repeated losses</option><option>Emotions / impulsivity</option><option>Lack of time</option><option>Other</option></select></div>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div><label className={lbl}>When do you want to start?</label><select name="demarrage" className={`${fld} appearance-none`}><option>I want to start now</option><option>Within a month</option><option>Just researching</option></select></div>
             </div>
             <div><label className={lbl}>Message (optional)</label><textarea name="message" rows={4} className={fld}></textarea></div>
@@ -543,7 +560,12 @@ export default function EnHome() {
               * Required fields · Under GDPR, you can unsubscribe at any time.{" "}
               <a href="/en/privacy" className="underline hover:text-zinc-300">Privacy Policy</a>.
             </p>
-            <button type="submit" className="w-full inline-flex items-center justify-center font-bold uppercase tracking-wider text-sm px-8 py-4 rounded-sm transition-all bg-[#7A0F0F] text-white hover:bg-[#950f0f]">Send my request</button>
+            {contactStatus === "error" && (
+              <p role="alert" className="text-sm text-white">We couldn&apos;t confirm your request. Please try again or email us directly.</p>
+            )}
+            <button type="submit" disabled={contactStatus === "sending"} className="w-full inline-flex items-center justify-center font-bold uppercase tracking-wider text-sm px-8 py-4 rounded-sm transition-all bg-[#7A0F0F] text-white hover:bg-[#950f0f] disabled:opacity-70">
+              {contactStatus === "sending" ? "Sending…" : "Send my request"}
+            </button>
           </form>
           )}
         </div>
